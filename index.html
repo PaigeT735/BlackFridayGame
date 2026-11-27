@@ -42,7 +42,7 @@
             <span></span><span></span><span></span>
           </div>
           <p class="hero-tag glass pixel">Black Friday, shopped locally in Dublin</p>
-          <h1 class="hero-title">Your city<br />is the track.</h1>
+          <h1 class="hero-title">Your city<br />is the track</h1>
           <p class="hero-lede">Search for what you want, see which shops nearby have it, and plan a quick lap to go and pick it up today.</p>
           <a class="scroll-hint glass" href="#lap">
             <span class="pixel-arrow" aria-hidden="true"></span>
@@ -59,8 +59,8 @@
       <section class="lap" id="lap" aria-labelledby="lap-title">
         <div class="wrap">
           <div class="lap-head">
-            <h2 id="lap-title">One search.<br />Four checkpoints.</h2>
-            <p>Sit back and watch a lap, or tap a checkpoint to jump ahead. This is the whole trip, from wanting something to carrying it home.</p>
+            <h2 id="lap-title">Four checkpoints between you and the thing you want</h2>
+            <p>The lap plays by itself, so you can just watch. Tap any checkpoint if you want to skip ahead.</p>
           </div>
 
           <div class="lap-body">
@@ -83,8 +83,8 @@
 
               <div class="steps">
                 <article class="step is-active" id="step-0" role="tabpanel" aria-labelledby="tab-0">
-                  <h3>Search once.</h3>
-                  <p>Type what you're after and pick the area you're happy to travel around. No hopping between a dozen shop websites.</p>
+                  <h3>Tell it what you're after</h3>
+                  <p>Type in the thing you want and how far you're willing to go for it. That's one search instead of a dozen shop websites.</p>
                   <div class="mock mock-search">
                     <span class="mock-glass" aria-hidden="true"></span>
                     <span class="mock-typed">Wireless headphones<i class="caret"></i></span>
@@ -93,8 +93,8 @@
                 </article>
 
                 <article class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1" hidden>
-                  <h3>Compare the whole trip.</h3>
-                  <p>The cheapest shelf price isn't always the best stop. See price and distance side by side, then pick what suits your day.</p>
+                  <h3>See who has it, and for how much</h3>
+                  <p>The cheapest price isn't always worth a trip across town, so each shop shows its price right next to how far away it is.</p>
                   <div class="mock mock-compare">
                     <div class="mock-row is-best"><b>Market Lane Goods</b><span>0.8 km</span><strong>€19.99</strong></div>
                     <div class="mock-row"><b>Northside Supply Co.</b><span>1.6 km</span><strong>€24.50</strong></div>
@@ -103,8 +103,8 @@
                 </article>
 
                 <article class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-                  <h3>Plan your lap.</h3>
-                  <p>Go to one shop or string a few together. The route shows your stops in order before you leave the house.</p>
+                  <h3>Plan the route</h3>
+                  <p>Go to one shop or tie a few together if you've got a list. You'll see the stops in order before you put your shoes on.</p>
                   <div class="mock mock-route">
                     <span class="route-node is-start">You</span><i></i>
                     <span class="route-node">Market Lane</span><i></i>
@@ -114,11 +114,11 @@
                 </article>
 
                 <article class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-                  <h3>Pick it up today.</h3>
-                  <p>Head in, check the item with the staff and pay at the till. No delivery wait, and your money stays on your street.</p>
+                  <h3>Go and get it</h3>
+                  <p>Have a look at it in person, pay at the till and carry it home the same day. The money stays with a shop on your street.</p>
                   <div class="mock mock-finish">
                     <span class="finish-flag" aria-hidden="true"></span>
-                    <span><b>Lap complete</b><small>Bought in person at Market Lane Goods</small></span>
+                    <span><b>Lap done</b><small>Bought in person at Market Lane Goods</small></span>
                   </div>
                 </article>
               </div>
@@ -134,10 +134,52 @@
         </div>
       </section>
 
-      <!-- STATEMENT -->
-      <section class="statement" aria-label="Why shop locally">
+      <!-- VERSUS: online delivery vs the local lap -->
+      <section class="versus" aria-labelledby="versus-title">
         <div class="wrap">
-          <p class="statement-text">No delivery window. No forty tabs of price checks. Just the shop around the corner, with the thing you wanted, at a price worth the walk.</p>
+          <div class="versus-head">
+            <h2 id="versus-title">Why wait a week for something that's ten minutes down the road?</h2>
+            <p>Shopping Black Friday online usually means a string of tracking emails and a parcel left with a neighbour. A lot of what's on sale is sitting on a shelf near you right now, often for the same price.</p>
+          </div>
+
+          <div class="race" role="group" aria-label="Same purchase, two ways">
+            <div class="lane">
+              <div class="lane-head">
+                <b>Ordering online</b>
+                <span class="lane-status is-slow">Still waiting</span>
+              </div>
+              <div class="lane-track" aria-hidden="true">
+                <i class="mark is-hit" style="left: 6%"></i>
+                <i class="mark" style="left: 50%"></i>
+                <i class="mark" style="left: 94%"></i>
+                <img class="racer" data-sprite="van" alt="" style="left: 27%" />
+              </div>
+              <ol class="lane-stops">
+                <li><b>Fri, 9pm</b>Order placed</li>
+                <li><b>Tue</b>Out for delivery</li>
+                <li><b>Wed</b>&ldquo;Sorry we missed you&rdquo;</li>
+              </ol>
+            </div>
+
+            <div class="lane">
+              <div class="lane-head">
+                <b>The Local Lap</b>
+                <span class="lane-status is-done">Home by 11:45</span>
+              </div>
+              <div class="lane-track" aria-hidden="true">
+                <i class="mark is-hit" style="left: 6%"></i>
+                <i class="mark is-hit" style="left: 50%"></i>
+                <i class="mark is-hit" style="left: 94%"></i>
+                <img class="racer" data-sprite="kart" alt="" style="left: 86%" />
+              </div>
+              <ol class="lane-stops">
+                <li><b>Sat, 11:00</b>Leave the house</li>
+                <li><b>11:12</b>Picked up at Market Lane Goods</li>
+                <li><b>11:45</b>Back home with it</li>
+              </ol>
+            </div>
+            <p class="race-note">An example Saturday, not a promise. Times depend on the shop and the walk.</p>
+          </div>
         </div>
       </section>
 
@@ -148,8 +190,8 @@
 
         <div class="wrap results-inner">
           <div class="results-copy">
-            <h2 id="results-title">Know the trip before you take it.</h2>
-            <p>Every search ends on a results board: who has it, how far away they are, and what you save by choosing the right stop.</p>
+            <h2 id="results-title">Shops line up like a race finish</h2>
+            <p>Whoever has it cheapest comes first, with the walk to each shop right beside the price, so you can tell at a glance whether the saving is worth the extra distance.</p>
           </div>
 
           <div class="board glass">
@@ -183,14 +225,14 @@
               <div><dt>Delivery wait</dt><dd>None</dd></div>
             </dl>
 
-            <p class="board-note">Sample lap. Real shops and prices aren't connected yet.</p>
+            <p class="board-note">Made-up example. Real shops and prices aren't hooked up yet.</p>
           </div>
         </div>
       </section>
 
       <!-- FAQ -->
       <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Before you start your engine.</h2>
+        <h2 id="faq-title">A few things before you start your engine</h2>
         <div class="faq-list">
           <details>
             <summary>Are these prices and stock levels real?</summary>
@@ -198,7 +240,7 @@
           </details>
           <details>
             <summary>Can I buy something through the website?</summary>
-            <p>No. The idea is to help you find a local shop; you check the product and pay in person.</p>
+            <p>No, and that's on purpose. The site helps you find the shop, then you see the thing in person and pay there.</p>
           </details>
           <details>
             <summary>How does location work?</summary>
@@ -206,7 +248,7 @@
           </details>
           <details>
             <summary>What counts as the best deal?</summary>
-            <p>That's your call. Price and distance sit side by side so you can decide whether the lowest price, the shortest walk or the easiest route matters most.</p>
+            <p>That depends on you. Some people will walk an extra 20 minutes to save a fiver and some won't, which is why price and distance always sit together.</p>
           </details>
         </div>
       </section>
@@ -215,15 +257,15 @@
       <section class="finish" aria-labelledby="finish-title">
         <div class="checker-band" aria-hidden="true"><div id="checker-band"></div></div>
         <div class="finish-inner wrap">
-          <h2 id="finish-title">Find your deal.<br />Take the lap.</h2>
-          <p>Your next good find is probably one turn away.</p>
+          <h2 id="finish-title">Go on,<br />take the lap</h2>
+          <p>Hit Enter website at the top whenever you're ready.</p>
         </div>
       </section>
     </main>
 
     <footer class="footer wrap">
       <a class="brand" href="#top"><span class="brand-flag" aria-hidden="true"></span><span>The Local Lap</span></a>
-      <span>A Dublin concept preview. Sample data only, no live store inventory.</span>
+      <span>A Dublin concept preview with made-up shops and prices</span>
       <a href="#top">Back to the start</a>
     </footer>
   </body>

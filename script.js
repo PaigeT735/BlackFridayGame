@@ -8,6 +8,7 @@ const PAL = {
   K: '#1d1d1f', G: '#55575f', R: '#ff3b30', D: '#b8231b', L: '#ff8a80',
   Y: '#ffcc00', O: '#c98d00', W: '#ffffff', S: '#9a9ca5', E: '#2a2c32',
   B: '#d4eeff', T: '#237a3a', U: '#2f9a49', V: '#46b85e',
+  A: '#8fd3ff', H: '#c7c9d1',
 };
 
 function makeSprite(rows) {
@@ -107,6 +108,21 @@ const CLOUDS = [
     '...BBBB..BBB..',
   ]),
 ];
+
+const VAN_TOP = makeSprite([
+  '.KKKKKKKKKKKKKKKK.',
+  'KWWWWWWWWWWWKAAAKK',
+  'KWHHHHHHHHHWKAAAAK',
+  'KWHHHHHHHHHWKAAAAK',
+  'KWHHHHHHHHHWKAAAAK',
+  'KWHHHHHHHHHWKAAAAK',
+  'KWHHHHHHHHHWKAAAAK',
+  'KWWWWWWWWWWWKAAAKK',
+  '.KKKKKKKKKKKKKKKK.',
+]);
+document.querySelectorAll('img[data-sprite]').forEach((img) => {
+  img.src = (img.dataset.sprite === 'van' ? VAN_TOP : KART_TOP).toDataURL();
+});
 
 function addClouds(container, variants) {
   if (!container) return;

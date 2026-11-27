@@ -207,8 +207,8 @@ canvas, .pixel-img { image-rendering: pixelated; image-rendering: crisp-edges; }
    THE LAP
    ========================================================== */
 .lap { background: var(--night); color: #fff; padding: clamp(96px, 12vw, 150px) 0 clamp(96px, 12vw, 150px); }
-.lap-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 5vw, 60px); }
-.lap-head h2 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); }
+.lap-head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(36px, 5vw, 60px); }
+.lap-head h2 { font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: .96; }
 .lap-head p { font-size: 19px; color: #b9bac2; max-width: 26em; }
 
 .lap-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; }
@@ -285,10 +285,60 @@ canvas, .pixel-img { image-rendering: pixelated; image-rendering: crisp-edges; }
 .mock-finish small { color: #a3a4ad; font-size: 14px; }
 
 /* ==========================================================
-   STATEMENT
+   VERSUS — online delivery vs the local lap
    ========================================================== */
-.statement { padding: clamp(110px, 16vw, 190px) 0; }
-.statement-text { max-width: 22em; font-size: clamp(2rem, 4.6vw, 4.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+.versus { padding: clamp(100px, 13vw, 160px) 0; }
+.versus-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; margin-bottom: clamp(36px, 5vw, 56px); }
+.versus-head h2 {
+  font-family: var(--display); font-style: italic; font-weight: 900; font-stretch: 112%;
+  font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 0.98; letter-spacing: -0.03em;
+}
+.versus-head p { font-size: 19px; color: var(--muted); max-width: 27em; }
+
+.race {
+  border-radius: 32px; padding: clamp(18px, 3vw, 32px);
+  background-color: #3fb95a;
+  background-image: conic-gradient(#37ac52 25%, transparent 0 50%, #37ac52 0 75%, transparent 0);
+  background-size: 40px 40px;
+  display: grid; gap: clamp(18px, 2.6vw, 28px);
+  box-shadow: 0 30px 60px rgba(30, 90, 50, .18);
+}
+.lane { border-radius: 24px; padding: 18px 20px 20px; }
+.lane:first-child { background: rgba(255, 255, 255, .5); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.lane:nth-child(2) { color: #fff; background: rgba(26, 27, 32, .55); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.lane-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.lane-head b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.lane-status { font-family: var(--pixel); font-weight: 600; font-size: 15px; padding: 5px 12px; border-radius: 8px; }
+.lane-status.is-slow { background: rgba(29, 29, 31, .08); color: #55575f; }
+.lane-status.is-done { background: var(--coin); color: var(--ink); }
+
+.lane-track {
+  position: relative; height: 56px; border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 16px, transparent 16px 32px) center / 100% 3px no-repeat,
+    #555862;
+  box-shadow: 0 -6px 0 0 transparent;
+  border-block: 6px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #ff3b30 0 12px, #fff 12px 24px) 6;
+}
+.lane-track::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 16px;
+  background: conic-gradient(#1d1d1f 25%, #fff 0 50%, #1d1d1f 0 75%, #fff 0) 0 0 / 8px 8px;
+}
+.mark { position: absolute; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); background: #2a2c32; box-shadow: 0 0 0 2px #fff; }
+.mark.is-hit { background: var(--coin); box-shadow: 0 0 0 2px #8a5a00; }
+.racer { position: absolute; top: 50%; z-index: 1; transform: translate(-50%, -50%); image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .3)); }
+.racer[data-sprite="van"] { width: 72px; }
+.racer[data-sprite="kart"] { width: 48px; }
+
+.lane-stops { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 15px; }
+.lane-stops li:nth-child(2) { text-align: center; }
+.lane-stops li:nth-child(3) { text-align: right; }
+.lane-stops b { display: block; font-family: var(--pixel); font-weight: 600; font-size: 16px; }
+.lane:first-child .lane-stops li { color: #3f4148; }
+.lane:nth-child(2) .lane-stops li { color: #c9cad1; }
+.lane:nth-child(2) .lane-stops b { color: var(--coin); }
+.race-note { font-size: 13px; color: #0f3d1d; padding: 0 6px; }
 
 /* ==========================================================
    RESULTS BOARD
@@ -363,7 +413,7 @@ canvas, .pixel-img { image-rendering: pixelated; image-rendering: crisp-edges; }
    Responsive
    ========================================================== */
 @media (max-width: 960px) {
-  .lap-head, .faq { grid-template-columns: 1fr; gap: 18px; }
+  .lap-head, .faq, .versus-head { grid-template-columns: 1fr; gap: 18px; }
   .faq h2 { position: static; }
   .lap-body { grid-template-columns: 1fr; }
   .screen { width: min(100%, 560px); margin-inline: auto; }
@@ -408,6 +458,12 @@ canvas, .pixel-img { image-rendering: pixelated; image-rendering: crisp-edges; }
   .board-top { flex-direction: column; gap: 4px; }
   .board-query { text-align: left; }
   .board-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lane { padding: 14px 14px 16px; }
+  .lane-stops { grid-template-columns: 1fr; gap: 6px; }
+  .lane-stops li, .lane-stops li:nth-child(2), .lane-stops li:nth-child(3) { text-align: left; display: flex; gap: 10px; align-items: baseline; }
+  .lane-stops b { display: inline; min-width: 5.5em; }
+  .racer[data-sprite="van"] { width: 54px; }
+  .racer[data-sprite="kart"] { width: 36px; }
 }
 
 @media (max-width: 420px) {
