@@ -524,10 +524,10 @@ function renderMap() {
     el.classList.toggle('is-faded', step === 3 && !SHOPS[i].best);
   });
   const arrived = step === 3 && drive >= 1;
-  hudCoins.textContent = arrived ? demo.coins + 10 : demo.coins;
-  coinPop.classList.toggle('is-on', arrived);
+  if (hudCoins) hudCoins.textContent = arrived ? demo.coins + 10 : demo.coins;
+  if (coinPop) coinPop.classList.toggle('is-on', arrived);
 
-  stepBar.style.transform = `scaleX(${t.toFixed(3)})`;
+  if (stepBar) stepBar.style.transform = `scaleX(${t.toFixed(3)})`;
   if (step !== demo.step) {
     demo.step = step;
     tabs.forEach((tab, i) => {
@@ -548,7 +548,7 @@ function demoLoop(now) {
     demo.p += dt / (STEP_MS * STEPS);
     if (demo.p >= 1) demo.p -= 1;
   }
-  renderMap();
+  try { renderMap(); } catch (err) { console.error(err); }
   if (demo.inView && demo.playing) requestAnimationFrame(demoLoop);
   else demo.last = 0;
 }
