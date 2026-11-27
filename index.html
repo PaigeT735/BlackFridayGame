@@ -36,17 +36,22 @@
       <!-- HERO: the starting grid -->
       <section class="hero" id="top">
         <div class="sky-sprites" id="hero-clouds" aria-hidden="true"></div>
+        <div class="pickups" aria-hidden="true">
+          <span class="pickup glass pickup-a"><img data-sprite="headphones" alt="" /><b class="pixel">-30%</b></span>
+          <span class="pickup glass pickup-b"><img data-sprite="trainer" alt="" /><b class="pixel">-25%</b></span>
+          <span class="pickup glass pickup-c"><img data-sprite="bag" alt="" /><b class="pixel">-40%</b></span>
+        </div>
 
         <div class="hero-copy">
           <div class="lights" id="lights" role="img" aria-label="Starting lights">
             <span></span><span></span><span></span>
           </div>
           <p class="hero-tag glass pixel">Black Friday, shopped locally in Dublin</p>
-          <h1 class="hero-title">Your city<br />is the track</h1>
-          <p class="hero-lede">Search for what you want, see which shops nearby have it, and plan a quick lap to go and pick it up today.</p>
+          <h1 class="hero-title">Deals just<br />round the corner</h1>
+          <p class="hero-lede">Search for the thing you want, see which shops near you have it and what they charge, then go and pick it up today.</p>
           <a class="scroll-hint glass" href="#lap">
             <span class="pixel-arrow" aria-hidden="true"></span>
-            Watch a lap
+            See how it works
           </a>
         </div>
 
@@ -59,32 +64,32 @@
       <section class="lap" id="lap" aria-labelledby="lap-title">
         <div class="wrap">
           <div class="lap-head">
-            <h2 id="lap-title">Four checkpoints between you and the thing you want</h2>
-            <p>The lap plays by itself, so you can just watch. Tap any checkpoint if you want to skip ahead.</p>
+            <h2 id="lap-title">Search once, see every shop that has it</h2>
+            <p>Tell us the product you want and we show you which shops near you stock it, what each one charges and how far away they are. Then you go and buy it in person.</p>
           </div>
 
           <div class="lap-body">
             <div class="screen">
               <canvas id="track" aria-hidden="true"></canvas>
-              <div class="hud hud-tl glass-dark pixel"><span>Lap</span> <b id="hud-lap">1</b></div>
-              <div class="hud hud-tr glass-dark pixel"><b id="hud-time">0:00.0</b></div>
-              <div class="hud hud-bl glass-dark">Sample route in Dublin City</div>
+              <div class="hud hud-tl glass-dark"><img data-sprite="headphones" alt="" />Wireless headphones</div>
+              <div class="hud hud-tr glass-dark"><span class="coin" aria-hidden="true"></span><span class="pixel">3 shops have it</span></div>
+              <div class="hud hud-bl glass-dark">Example search in Dublin City</div>
             </div>
 
             <div class="panel glass-dark">
               <div class="tabs" role="tablist" aria-label="Checkpoints">
                 <button class="tab is-on" role="tab" aria-selected="true" aria-controls="step-0" id="tab-0" data-step="0"><span class="pixel">1</span>Search</button>
                 <button class="tab" role="tab" aria-selected="false" aria-controls="step-1" id="tab-1" data-step="1" tabindex="-1"><span class="pixel">2</span>Compare</button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="step-2" id="tab-2" data-step="2" tabindex="-1"><span class="pixel">3</span>Plan</button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="step-3" id="tab-3" data-step="3" tabindex="-1"><span class="pixel">4</span>Pick up</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-2" id="tab-2" data-step="2" tabindex="-1"><span class="pixel">3</span>Choose</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-3" id="tab-3" data-step="3" tabindex="-1"><span class="pixel">4</span>Buy</button>
               </div>
 
               <div class="step-progress" aria-hidden="true"><i id="step-progress"></i></div>
 
               <div class="steps">
                 <article class="step is-active" id="step-0" role="tabpanel" aria-labelledby="tab-0">
-                  <h3>Tell it what you're after</h3>
-                  <p>Type in the thing you want and how far you're willing to go for it. That's one search instead of a dozen shop websites.</p>
+                  <h3>Search for what you want</h3>
+                  <p>Type in a product and pick your area. We check the shops near you so you don't have to go through a dozen websites.</p>
                   <div class="mock mock-search">
                     <span class="mock-glass" aria-hidden="true"></span>
                     <span class="mock-typed">Wireless headphones<i class="caret"></i></span>
@@ -93,8 +98,8 @@
                 </article>
 
                 <article class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1" hidden>
-                  <h3>See who has it, and for how much</h3>
-                  <p>The cheapest price isn't always worth a trip across town, so each shop shows its price right next to how far away it is.</p>
+                  <h3>Compare prices nearby</h3>
+                  <p>Every shop that has it shows up with its price and how far away it is, cheapest first.</p>
                   <div class="mock mock-compare">
                     <div class="mock-row is-best"><b>Market Lane Goods</b><span>0.8 km</span><strong>€19.99</strong></div>
                     <div class="mock-row"><b>Northside Supply Co.</b><span>1.6 km</span><strong>€24.50</strong></div>
@@ -103,8 +108,8 @@
                 </article>
 
                 <article class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-                  <h3>Plan the route</h3>
-                  <p>Go to one shop or tie a few together if you've got a list. You'll see the stops in order before you put your shoes on.</p>
+                  <h3>Choose your shop</h3>
+                  <p>Go for the cheapest or the closest, whatever suits you. You get the route there, and you can add more shops if you've got a list.</p>
                   <div class="mock mock-route">
                     <span class="route-node is-start">You</span><i></i>
                     <span class="route-node">Market Lane</span><i></i>
@@ -114,11 +119,11 @@
                 </article>
 
                 <article class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-                  <h3>Go and get it</h3>
-                  <p>Have a look at it in person, pay at the till and carry it home the same day. The money stays with a shop on your street.</p>
+                  <h3>Buy it in store</h3>
+                  <p>See it in person before you pay, buy it at the till and bring it home the same day.</p>
                   <div class="mock mock-finish">
                     <span class="finish-flag" aria-hidden="true"></span>
-                    <span><b>Lap done</b><small>Bought in person at Market Lane Goods</small></span>
+                    <span><b>Wireless headphones, €19.99</b><small>Bought in person at Market Lane Goods</small></span>
                   </div>
                 </article>
               </div>
@@ -127,7 +132,7 @@
                 <button class="play" id="play" type="button" aria-pressed="false">
                   <span class="play-icon" aria-hidden="true"></span><span id="play-label">Pause</span>
                 </button>
-                <span class="sample-note">Shops, prices and distances are sample data.</span>
+                <span class="sample-note">Plays on its own. Tap a step to jump to it. Example shops and prices.</span>
               </div>
             </div>
           </div>
@@ -257,7 +262,7 @@
       <section class="finish" aria-labelledby="finish-title">
         <div class="checker-band" aria-hidden="true"><div id="checker-band"></div></div>
         <div class="finish-inner wrap">
-          <h2 id="finish-title">Go on,<br />take the lap</h2>
+          <h2 id="finish-title">Go get the thing<br />you've had your eye on</h2>
           <p>Hit Enter website at the top whenever you're ready.</p>
         </div>
       </section>

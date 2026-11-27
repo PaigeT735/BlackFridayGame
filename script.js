@@ -120,8 +120,48 @@ const VAN_TOP = makeSprite([
   'KWWWWWWWWWWWKAAAKK',
   '.KKKKKKKKKKKKKKKK.',
 ]);
+const HEADPHONES = makeSprite([
+  '....KKKKKK....',
+  '..KKSSSSSSKK..',
+  '.KSS......SSK.',
+  '.KS........SK.',
+  'KS..........SK',
+  'KS..........SK',
+  'KKKK......KKKK',
+  'KRLK......KRLK',
+  'KRRK......KRRK',
+  'KDRK......KDRK',
+  'KKKK......KKKK',
+]);
+const TRAINER = makeSprite([
+  '.KKKK...........',
+  'KWWWWK..........',
+  'KWWWWWKK........',
+  'KWWAWAWWKK......',
+  'KWWWWWWWWWKKK...',
+  'KWWWWWWWWWWWWKK.',
+  'KRRRWWWWWWWWWWWK',
+  'KWWWWWWWWWWWWWWK',
+  'KKKKKKKKKKKKKKKK',
+  '.KGGGGGGGGGGGGK.',
+]);
+const BAG = makeSprite([
+  '....KKKK....',
+  '...K....K...',
+  '...K....K...',
+  'KKKKKKKKKKKK',
+  'KRRRRRRRRRRK',
+  'KRRRRYYRRRRK',
+  'KRRRYYYYRRRK',
+  'KRRRRYYRRRRK',
+  'KRRRRRRRRRRK',
+  'KRRRRRRRRRRK',
+  'KDDDDDDDDDDK',
+  'KKKKKKKKKKKK',
+]);
+const SPRITES = { van: VAN_TOP, kart: KART_TOP, headphones: HEADPHONES, trainer: TRAINER, bag: BAG };
 document.querySelectorAll('img[data-sprite]').forEach((img) => {
-  img.src = (img.dataset.sprite === 'van' ? VAN_TOP : KART_TOP).toDataURL();
+  img.src = SPRITES[img.dataset.sprite].toDataURL();
 });
 
 function addClouds(container, variants) {
@@ -377,8 +417,6 @@ const lap = { p: 0, n: 1, playing: !reduceMotion, inView: false, last: 0, step: 
 const tabs = [...document.querySelectorAll('.tab')];
 const panels = [...document.querySelectorAll('.step')];
 const stepBar = document.querySelector('#step-progress');
-const hudLap = document.querySelector('#hud-lap');
-const hudTime = document.querySelector('#hud-time');
 const playBtn = document.querySelector('#play');
 const playLabel = document.querySelector('#play-label');
 
@@ -422,11 +460,6 @@ function updateLapUI() {
   const start = step === 0 ? 0 : CP[step];
   const end = step === CP.length - 1 ? 1 : CP[step + 1];
   stepBar.style.transform = `scaleX(${clamp((lap.p - start) / (end - start), 0, 1)})`;
-
-  const ms = lap.p * LAP_MS;
-  const sec = Math.floor(ms / 1000);
-  hudTime.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}.${Math.floor((ms % 1000) / 100)}`;
-  hudLap.textContent = lap.n;
 
   if (step === lap.step) return;
   lap.step = step;
