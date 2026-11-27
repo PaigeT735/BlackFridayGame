@@ -4,9 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#6cc6ff" />
-    <meta name="description" content="Black Friday, shopped locally. Search once, see which nearby shops have it, and plan a quick lap to go pick it up." />
+    <meta name="description" content="Black Friday, shopped locally. Search once, see which nearby shops have it, and plan a quick lap to go and pick it up." />
     <title>The Local Lap — Black Friday, shopped locally</title>
     <link rel="preload" href="fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/pixelify.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
@@ -21,8 +22,7 @@
         </a>
         <nav class="nav-links" id="nav-links" aria-label="Main">
           <a href="#lap">How it works</a>
-          <a href="#dash">Dashboard</a>
-          <a href="#search">Try it</a>
+          <a href="#results">Results</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a class="btn btn-red btn-small nav-cta" href="website/">Enter website</a>
@@ -30,131 +30,61 @@
           <span></span><span></span>
         </button>
       </div>
-      <div class="nav-progress" aria-hidden="true"><i id="nav-progress"></i></div>
     </header>
 
     <main id="main">
       <!-- HERO: the starting grid -->
       <section class="hero" id="top">
-        <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="sky-sprites" id="hero-clouds" aria-hidden="true"></div>
 
         <div class="hero-copy">
           <div class="lights" id="lights" role="img" aria-label="Starting lights">
             <span></span><span></span><span></span>
           </div>
-          <p class="hero-tag">Black Friday, shopped locally in Dublin</p>
+          <p class="hero-tag glass pixel">Black Friday, shopped locally in Dublin</p>
           <h1 class="hero-title">Your city<br />is the track.</h1>
           <p class="hero-lede">Search for what you want, see which shops nearby have it, and plan a quick lap to go and pick it up today.</p>
-          <div class="hero-actions">
-            <a class="btn btn-red" href="#search">Find a deal</a>
-            <a class="btn btn-glass" href="#lap">See how it works</a>
-          </div>
+          <a class="scroll-hint glass" href="#lap">
+            <span class="pixel-arrow" aria-hidden="true"></span>
+            Watch a lap
+          </a>
         </div>
 
-        <div class="start-grid" aria-hidden="true">
-          <svg class="road" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice">
-            <defs>
-              <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#7ad98f" />
-                <stop offset="1" stop-color="#2fb457" />
-              </linearGradient>
-              <linearGradient id="tarmac" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#6b6e78" />
-                <stop offset="1" stop-color="#2a2c32" />
-              </linearGradient>
-              <pattern id="curb" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
-                <rect width="14" height="28" fill="#ff3b30" />
-                <rect x="14" width="14" height="28" fill="#fff" />
-              </pattern>
-              <pattern id="checker" width="40" height="40" patternUnits="userSpaceOnUse">
-                <rect width="40" height="40" fill="#fff" />
-                <rect width="20" height="20" fill="#1d1d1f" />
-                <rect x="20" y="20" width="20" height="20" fill="#1d1d1f" />
-              </pattern>
-            </defs>
-            <path d="M0 60 Q 260 0 520 46 T 1040 34 T 1440 52 V420 H0Z" fill="#a5e6b2" />
-            <rect y="58" width="1440" height="362" fill="url(#grass)" />
-            <polygon points="660,58 780,58 1300,420 140,420" fill="url(#curb)" />
-            <polygon points="668,58 772,58 1250,420 190,420" fill="url(#tarmac)" />
-            <polygon points="717,68 723,68 727,92 713,92" fill="#fff" opacity=".7" />
-            <polygon points="711,120 729,120 735,160 705,160" fill="#fff" opacity=".7" />
-            <polygon points="701,196 739,196 746,240 694,240" fill="#fff" opacity=".7" />
-            <polygon points="388,270 1052,270 1086,298 354,298" fill="url(#checker)" />
-            <g class="kart-body">
-              <svg x="600" y="118" width="240" height="165" viewBox="0 0 320 220">
-                <ellipse cx="160" cy="208" rx="152" ry="11" fill="#000" opacity=".25" />
-                <rect x="14" y="116" width="74" height="90" rx="18" fill="#1d1d1f" />
-                <rect x="232" y="116" width="74" height="90" rx="18" fill="#1d1d1f" />
-                <path d="M26 132h50M26 150h50M26 168h50M26 186h50M244 132h50M244 150h50M244 168h50M244 186h50" stroke="#3a3b40" stroke-width="5" stroke-linecap="round" />
-                <circle cx="160" cy="62" r="42" fill="#ffcc00" />
-                <path d="M126 46q34-26 68 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" />
-                <path d="M80 126q4-30 40-34h80q36 4 40 34l10 50q2 12-10 12H80q-12 0-10-12z" fill="#ff3b30" />
-                <rect x="104" y="108" width="10" height="26" rx="3" fill="#3a3b40" />
-                <rect x="206" y="108" width="10" height="26" rx="3" fill="#3a3b40" />
-                <rect x="52" y="90" width="216" height="22" rx="7" fill="#c9221a" />
-                <rect x="58" y="92" width="204" height="5" rx="2.5" fill="#ff6a61" />
-                <rect x="118" y="146" width="84" height="24" rx="7" fill="#fff" />
-                <text x="160" y="163" text-anchor="middle" font-family="Archivo, sans-serif" font-style="italic" font-size="15" font-weight="900" fill="#1d1d1f">LAP 01</text>
-                <circle cx="104" cy="182" r="8" fill="#55575e" /><circle cx="104" cy="182" r="4" fill="#1d1d1f" />
-                <circle cx="216" cy="182" r="8" fill="#55575e" /><circle cx="216" cy="182" r="4" fill="#1d1d1f" />
-              </svg>
-            </g>
-            <circle class="puff puff-a" cx="678" cy="258" r="12" fill="#fff" />
-            <circle class="puff puff-b" cx="762" cy="258" r="10" fill="#fff" />
-                    </svg>
-
-          
+        <div class="hero-road">
+          <canvas id="road" aria-hidden="true"></canvas>
         </div>
       </section>
 
-      <!-- THE LAP: pinned, scroll-scrubbed track -->
+      <!-- THE LAP: plays on its own, tap to jump -->
       <section class="lap" id="lap" aria-labelledby="lap-title">
-        <div class="lap-intro wrap">
-          <h2 id="lap-title">One search.<br />Four checkpoints.</h2>
-          <p>Keep scrolling and drive the lap. This is the whole journey, from wanting something to carrying it home.</p>
-        </div>
+        <div class="wrap">
+          <div class="lap-head">
+            <h2 id="lap-title">One search.<br />Four checkpoints.</h2>
+            <p>Sit back and watch a lap, or tap a checkpoint to jump ahead. This is the whole trip, from wanting something to carrying it home.</p>
+          </div>
 
-        <div class="lap-scroll" id="lap-scroll">
-          <div class="lap-stage">
-            <div class="track-wrap">
-              <svg class="track" id="track" viewBox="0 0 600 600" aria-hidden="true">
-                <defs>
-                  <path id="track-path" d="M300 72 C430 72 528 104 528 214 C528 312 424 318 404 380 C384 446 476 468 462 520 C448 566 384 540 300 540 C196 540 88 548 78 462 C70 382 172 372 172 300 C172 232 72 230 82 160 C92 92 192 72 300 72 Z" />
-                  <pattern id="trk-checker" width="12" height="12" patternUnits="userSpaceOnUse">
-                    <rect width="12" height="12" fill="#fff" /><rect width="6" height="6" fill="#1d1d1f" /><rect x="6" y="6" width="6" height="6" fill="#1d1d1f" />
-                  </pattern>
-                </defs>
-                <use href="#track-path" fill="none" stroke="#fff" stroke-width="66" stroke-linejoin="round" />
-                <use href="#track-path" fill="none" stroke="#ff3b30" stroke-width="66" stroke-dasharray="14 14" stroke-linejoin="round" />
-                <use href="#track-path" fill="none" stroke="#3b3d45" stroke-width="54" stroke-linejoin="round" />
-                <use href="#track-path" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="10 14" />
-                <path id="track-trail" d="M300 72 C430 72 528 104 528 214 C528 312 424 318 404 380 C384 446 476 468 462 520 C448 566 384 540 300 540 C196 540 88 548 78 462 C70 382 172 372 172 300 C172 232 72 230 82 160 C92 92 192 72 300 72 Z" fill="none" stroke="#ffcc00" stroke-width="6" stroke-linecap="round" />
-                <rect x="292" y="45" width="16" height="54" fill="url(#trk-checker)" />
-                <g id="checkpoints"></g>
-                <g id="track-kart">
-                  <rect x="-16" y="-17" width="12" height="7" rx="2.5" fill="#1d1d1f" />
-                  <rect x="-16" y="10" width="12" height="7" rx="2.5" fill="#1d1d1f" />
-                  <rect x="8" y="-15" width="10" height="6" rx="2.5" fill="#1d1d1f" />
-                  <rect x="8" y="9" width="10" height="6" rx="2.5" fill="#1d1d1f" />
-                  <path d="M-18 -9 Q-18 -11 -15 -11 H14 Q22 -6 22 0 Q22 6 14 11 H-15 Q-18 11 -18 9 Z" fill="#ff3b30" />
-                  <circle cx="-3" cy="0" r="7" fill="#ffcc00" stroke="#1d1d1f" stroke-width="1.5" />
-                  <rect x="1" y="-4" width="3" height="8" rx="1.5" fill="#fff" />
-                </g>
-              </svg>
+          <div class="lap-body">
+            <div class="screen">
+              <canvas id="track" aria-hidden="true"></canvas>
+              <div class="hud hud-tl glass-dark pixel"><span>Lap</span> <b id="hud-lap">1</b></div>
+              <div class="hud hud-tr glass-dark pixel"><b id="hud-time">0:00.0</b></div>
+              <div class="hud hud-bl glass-dark">Sample route in Dublin City</div>
             </div>
 
-            <div class="steps">
-              <ol class="step-rail" aria-label="Checkpoints">
-                <li class="is-on"><span>1</span> Search</li>
-                <li><span>2</span> Compare</li>
-                <li><span>3</span> Plan</li>
-                <li><span>4</span> Pick up</li>
-              </ol>
+            <div class="panel glass-dark">
+              <div class="tabs" role="tablist" aria-label="Checkpoints">
+                <button class="tab is-on" role="tab" aria-selected="true" aria-controls="step-0" id="tab-0" data-step="0"><span class="pixel">1</span>Search</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-1" id="tab-1" data-step="1" tabindex="-1"><span class="pixel">2</span>Compare</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-2" id="tab-2" data-step="2" tabindex="-1"><span class="pixel">3</span>Plan</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-3" id="tab-3" data-step="3" tabindex="-1"><span class="pixel">4</span>Pick up</button>
+              </div>
 
-              <div class="step-panels">
-                <article class="step is-active" data-step="0">
+              <div class="step-progress" aria-hidden="true"><i id="step-progress"></i></div>
+
+              <div class="steps">
+                <article class="step is-active" id="step-0" role="tabpanel" aria-labelledby="tab-0">
                   <h3>Search once.</h3>
-                  <p>Type what you're after and choose the area you're happy to travel around. No hopping between a dozen shop websites.</p>
+                  <p>Type what you're after and pick the area you're happy to travel around. No hopping between a dozen shop websites.</p>
                   <div class="mock mock-search">
                     <span class="mock-glass" aria-hidden="true"></span>
                     <span class="mock-typed">Wireless headphones<i class="caret"></i></span>
@@ -162,7 +92,7 @@
                   </div>
                 </article>
 
-                <article class="step" data-step="1">
+                <article class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1" hidden>
                   <h3>Compare the whole trip.</h3>
                   <p>The cheapest shelf price isn't always the best stop. See price and distance side by side, then pick what suits your day.</p>
                   <div class="mock mock-compare">
@@ -172,20 +102,20 @@
                   </div>
                 </article>
 
-                <article class="step" data-step="2">
+                <article class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
                   <h3>Plan your lap.</h3>
-                  <p>Go to one shop or string a few together. A route preview shows the stops in order before you leave the house.</p>
+                  <p>Go to one shop or string a few together. The route shows your stops in order before you leave the house.</p>
                   <div class="mock mock-route">
                     <span class="route-node is-start">You</span><i></i>
                     <span class="route-node">Market Lane</span><i></i>
                     <span class="route-node is-end">Corner Shop</span>
-                    <p class="mock-meta">2 stops, 2.4 km, about 41 min on foot</p>
+                    <p class="mock-meta">2 stops, 2.4 km, about 41 minutes on foot</p>
                   </div>
                 </article>
 
-                <article class="step" data-step="3">
+                <article class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
                   <h3>Pick it up today.</h3>
-                  <p>Head in, check the item with the staff and pay at the till. You skip the delivery wait and your money stays on your street.</p>
+                  <p>Head in, check the item with the staff and pay at the till. No delivery wait, and your money stays on your street.</p>
                   <div class="mock mock-finish">
                     <span class="finish-flag" aria-hidden="true"></span>
                     <span><b>Lap complete</b><small>Bought in person at Market Lane Goods</small></span>
@@ -193,92 +123,67 @@
                 </article>
               </div>
 
-              <p class="sample-note">Shops, prices and distances are sample data.</p>
+              <div class="panel-foot">
+                <button class="play" id="play" type="button" aria-pressed="false">
+                  <span class="play-icon" aria-hidden="true"></span><span id="play-label">Pause</span>
+                </button>
+                <span class="sample-note">Shops, prices and distances are sample data.</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- STATEMENT: words light up as you scroll -->
+      <!-- STATEMENT -->
       <section class="statement" aria-label="Why shop locally">
-        <div class="wrap"><p class="reveal-text" id="reveal-text">No delivery window. No forty tabs of price checks. Just the shop around the corner, with the thing you wanted, at a price worth the walk.</p></div>
-      </section>
-
-      <!-- DASHBOARD -->
-      <section class="dash wrap" id="dash" aria-labelledby="dash-title">
-        <div class="dash-head">
-          <h2 id="dash-title">Every lap, at a glance.</h2>
-          <p>Before you set off, you get a quick read on what the trip is worth. The figures below come from a sample lap.</p>
-        </div>
-
-        <div class="bento">
-          <div class="tile tile-gauge">
-            <svg class="gauge" id="gauge" viewBox="0 0 300 180" aria-hidden="true">
-              <path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="#3b3d45" stroke-width="22" stroke-linecap="round" />
-              <path id="gauge-arc" d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#gauge-grad)" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
-              <defs>
-                <linearGradient id="gauge-grad" x1="0" x2="1"><stop offset="0" stop-color="#34c759" /><stop offset=".6" stop-color="#ffcc00" /><stop offset="1" stop-color="#ff3b30" /></linearGradient>
-              </defs>
-              <g id="gauge-needle" transform="rotate(-90 150 160)">
-                <path d="M146 160 L150 58 L154 160Z" fill="#fff" />
-              </g>
-              <circle cx="150" cy="160" r="12" fill="#fff" />
-            </svg>
-            <div class="tile-copy">
-              <strong class="big" id="saving">€0</strong>
-              <span>saved against the priciest shop on the route</span>
-            </div>
-          </div>
-
-          <div class="tile tile-sky">
-            <strong class="big">2.4 km</strong>
-            <span>for the whole lap, start to finish</span>
-            <svg class="squiggle" viewBox="0 0 200 60" aria-hidden="true"><path d="M6 44 C40 4 70 56 104 26 S170 6 194 34" fill="none" stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" /></svg>
-          </div>
-
-          <div class="tile tile-coin">
-            <strong class="big">3 shops</strong>
-            <span>to choose from near you</span>
-            <div class="pit-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          </div>
-
-          <div class="tile tile-day">
-            <div class="mini-checker" aria-hidden="true"></div>
-            <strong class="big">Same day</strong>
-            <span>Walk in and walk out with it. Nothing to track, nothing to wait in for.</span>
-          </div>
+        <div class="wrap">
+          <p class="statement-text">No delivery window. No forty tabs of price checks. Just the shop around the corner, with the thing you wanted, at a price worth the walk.</p>
         </div>
       </section>
 
-      <!-- SEARCH DEMO -->
-      <section class="search" id="search" aria-labelledby="search-title">
-        <div class="wrap search-inner">
-          <h2 id="search-title">What are you hunting for?</h2>
-          <p class="search-lede">Try a search. This preview fills in sample shops so you can see how a lap comes together.</p>
+      <!-- RESULTS BOARD -->
+      <section class="results" id="results" aria-labelledby="results-title">
+        <canvas class="results-scene" id="results-scene" aria-hidden="true"></canvas>
+        <div class="sky-sprites" id="results-clouds" aria-hidden="true"></div>
 
-          <form class="search-form" id="search-form">
-            <span class="search-icon" aria-hidden="true"></span>
-            <label class="sr-only" for="product-search">What do you want to find?</label>
-            <input id="product-search" name="product" type="search" placeholder="Wireless headphones" autocomplete="off" />
-            <span class="area-chip">Dublin City</span>
-            <button class="btn btn-red" type="submit">Search</button>
-          </form>
-
-          <div class="quick-picks" role="group" aria-label="Quick picks">
-            <button type="button" data-query="Headphones">Headphones</button>
-            <button type="button" data-query="Phone case">Phone case</button>
-            <button type="button" data-query="Trainers">Trainers</button>
-            <button type="button" data-query="Camera">Camera</button>
-            <button type="button" data-query="Skincare">Skincare</button>
+        <div class="wrap results-inner">
+          <div class="results-copy">
+            <h2 id="results-title">Know the trip before you take it.</h2>
+            <p>Every search ends on a results board: who has it, how far away they are, and what you save by choosing the right stop.</p>
           </div>
 
-          <div class="results" id="results-panel" aria-live="polite" hidden>
-            <div class="results-head">
-              <h3>Nearby for <span id="result-query">your search</span></h3>
-              <span class="results-badge">Sample results</span>
+          <div class="board glass">
+            <div class="board-top">
+              <span class="board-title pixel">Results</span>
+              <span class="board-query">Wireless headphones near Dublin City</span>
             </div>
-            <div class="store-results" id="store-results"></div>
-            <p class="results-foot">These shops and prices are made up for the preview. Nothing here reflects live stock.</p>
+
+            <ol class="standings">
+              <li class="is-first">
+                <span class="pos pos-1 pixel">1st</span>
+                <span class="shop"><b>Market Lane Goods</b><small>0.8 km, 12 min walk</small></span>
+                <span class="price">€19.99</span>
+              </li>
+              <li>
+                <span class="pos pos-2 pixel">2nd</span>
+                <span class="shop"><b>Northside Supply Co.</b><small>1.6 km, 20 min walk</small></span>
+                <span class="price">€24.50</span>
+              </li>
+              <li>
+                <span class="pos pos-3 pixel">3rd</span>
+                <span class="shop"><b>Corner Shop</b><small>2.4 km, 29 min walk</small></span>
+                <span class="price">€32.00</span>
+              </li>
+            </ol>
+
+            <dl class="board-sum">
+              <div><dt>You save</dt><dd><span class="coin" aria-hidden="true"></span>€12</dd></div>
+              <div><dt>Whole lap</dt><dd>2.4 km</dd></div>
+              <div><dt>On foot</dt><dd>41 min</dd></div>
+              <div><dt>Delivery wait</dt><dd>None</dd></div>
+            </dl>
+
+            <p class="board-note">Sample lap. Real shops and prices aren't connected yet.</p>
           </div>
         </div>
       </section>
@@ -293,7 +198,7 @@
           </details>
           <details>
             <summary>Can I buy something through the website?</summary>
-            <p>Not in this preview. The idea is to help you find a local shop; you check the product and pay in person.</p>
+            <p>No. The idea is to help you find a local shop; you check the product and pay in person.</p>
           </details>
           <details>
             <summary>How does location work?</summary>
@@ -301,7 +206,7 @@
           </details>
           <details>
             <summary>What counts as the best deal?</summary>
-            <p>That's your call. The page puts price and distance side by side so you can decide whether the lowest price, the shortest walk or the easiest route matters most.</p>
+            <p>That's your call. Price and distance sit side by side so you can decide whether the lowest price, the shortest walk or the easiest route matters most.</p>
           </details>
         </div>
       </section>
@@ -312,7 +217,6 @@
         <div class="finish-inner wrap">
           <h2 id="finish-title">Find your deal.<br />Take the lap.</h2>
           <p>Your next good find is probably one turn away.</p>
-          <a class="btn btn-red btn-big" href="website/">Enter website</a>
         </div>
       </section>
     </main>
