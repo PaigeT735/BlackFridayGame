@@ -22,7 +22,7 @@
         </a>
         <nav class="nav-links" id="nav-links" aria-label="Main">
           <a href="#lap">How it works</a>
-          <a href="#results">Results</a>
+          <a href="#features">Features</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a class="btn btn-red btn-small nav-cta" href="website/">Enter website</a>
@@ -48,7 +48,7 @@
           </div>
           <p class="hero-tag glass pixel">Black Friday, shopped locally in Dublin</p>
           <h1 class="hero-title">Deals just<br />round the corner</h1>
-          <p class="hero-lede">Search for the thing you want, see which shops near you have it and what they charge, then go and pick it up today.</p>
+          <p class="hero-lede">The Local Lap finds the shops around you, then shows every one selling the thing you want on a map, with its price. Pick one, go get it, and collect coins for shopping local.</p>
           <a class="scroll-hint glass" href="#lap">
             <span class="pixel-arrow" aria-hidden="true"></span>
             See how it works
@@ -60,46 +60,57 @@
         </div>
       </section>
 
-      <!-- THE LAP: plays on its own, tap to jump -->
+      <!-- HOW IT WORKS: an example search on a pixel map -->
       <section class="lap" id="lap" aria-labelledby="lap-title">
         <div class="wrap">
           <div class="lap-head">
-            <h2 id="lap-title">Search once, see every shop that has it</h2>
-            <p>Tell us the product you want and we show you which shops near you stock it, what each one charges and how far away they are. Then you go and buy it in person.</p>
+            <h2 id="lap-title">A map of every shop selling the thing you want</h2>
+            <p>The site starts from your location, or your Eircode if you'd rather type it. Search for a product and each nearby shop that stocks it appears on the map with its price. Below is an example search for wireless headphones.</p>
           </div>
 
           <div class="lap-body">
             <div class="screen">
-              <canvas id="track" aria-hidden="true"></canvas>
-              <div class="hud hud-tl glass-dark"><img data-sprite="headphones" alt="" />Wireless headphones</div>
-              <div class="hud hud-tr glass-dark"><span class="coin" aria-hidden="true"></span><span class="pixel">3 shops have it</span></div>
-              <div class="hud hud-bl glass-dark">Example search in Dublin City</div>
+              <canvas id="map" aria-hidden="true"></canvas>
+              <div class="pins" id="pins" aria-hidden="true"></div>
+              <div class="hud hud-tl glass"><span class="loc-dot" aria-hidden="true"></span><span>Near D08 K7P2</span></div>
+              <div class="hud hud-tr glass"><span class="coin" aria-hidden="true"></span><span class="pixel" id="hud-coins">120</span><em class="coin-pop pixel" id="coin-pop">+10</em></div>
+              <div class="hud hud-bl glass">Example map of Dublin</div>
             </div>
 
             <div class="panel glass-dark">
-              <div class="tabs" role="tablist" aria-label="Checkpoints">
-                <button class="tab is-on" role="tab" aria-selected="true" aria-controls="step-0" id="tab-0" data-step="0"><span class="pixel">1</span>Search</button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="step-1" id="tab-1" data-step="1" tabindex="-1"><span class="pixel">2</span>Compare</button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="step-2" id="tab-2" data-step="2" tabindex="-1"><span class="pixel">3</span>Choose</button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="step-3" id="tab-3" data-step="3" tabindex="-1"><span class="pixel">4</span>Buy</button>
+              <div class="tabs" role="tablist" aria-label="How it works">
+                <button class="tab is-on" role="tab" aria-selected="true" aria-controls="step-0" id="tab-0" data-step="0"><span class="pixel">1</span>Locate</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-1" id="tab-1" data-step="1" tabindex="-1"><span class="pixel">2</span>Search</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-2" id="tab-2" data-step="2" tabindex="-1"><span class="pixel">3</span>Compare</button>
+                <button class="tab" role="tab" aria-selected="false" aria-controls="step-3" id="tab-3" data-step="3" tabindex="-1"><span class="pixel">4</span>Go</button>
               </div>
 
               <div class="step-progress" aria-hidden="true"><i id="step-progress"></i></div>
 
               <div class="steps">
                 <article class="step is-active" id="step-0" role="tabpanel" aria-labelledby="tab-0">
-                  <h3>Search for what you want</h3>
-                  <p>Type in a product and pick your area. We check the shops near you so you don't have to go through a dozen websites.</p>
-                  <div class="mock mock-search">
-                    <span class="mock-glass" aria-hidden="true"></span>
-                    <span class="mock-typed">Wireless headphones<i class="caret"></i></span>
-                    <span class="mock-chip">Dublin City</span>
+                  <h3>It knows where you are</h3>
+                  <p>Allow location and the map centres on you. If you'd rather not share it, type in your Eircode and it searches around that instead.</p>
+                  <div class="mock mock-locate">
+                    <span class="loc-btn"><span class="loc-dot" aria-hidden="true"></span>Use my location</span>
+                    <span class="loc-or">or</span>
+                    <span class="eircode"><small>Eircode</small>D08 K7P2</span>
                   </div>
                 </article>
 
                 <article class="step" id="step-1" role="tabpanel" aria-labelledby="tab-1" hidden>
-                  <h3>Compare prices nearby</h3>
-                  <p>Every shop that has it shows up with its price and how far away it is, cheapest first.</p>
+                  <h3>Search for what you want</h3>
+                  <p>Type in a product, like wireless headphones or a pair of trainers. The site checks the shops around you for it.</p>
+                  <div class="mock mock-search">
+                    <span class="mock-glass" aria-hidden="true"></span>
+                    <span class="mock-typed">Wireless headphones<i class="caret"></i></span>
+                    <span class="mock-chip">3 shops</span>
+                  </div>
+                </article>
+
+                <article class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+                  <h3>See every price on the map</h3>
+                  <p>Each shop selling it gets a pin with its price, so you can spot the cheapest and the closest in one look.</p>
                   <div class="mock mock-compare">
                     <div class="mock-row is-best"><b>Market Lane Goods</b><span>0.8 km</span><strong>€19.99</strong></div>
                     <div class="mock-row"><b>Northside Supply Co.</b><span>1.6 km</span><strong>€24.50</strong></div>
@@ -107,23 +118,12 @@
                   </div>
                 </article>
 
-                <article class="step" id="step-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-                  <h3>Choose your shop</h3>
-                  <p>Go for the cheapest or the closest, whatever suits you. You get the route there, and you can add more shops if you've got a list.</p>
-                  <div class="mock mock-route">
-                    <span class="route-node is-start">You</span><i></i>
-                    <span class="route-node">Market Lane</span><i></i>
-                    <span class="route-node is-end">Corner Shop</span>
-                    <p class="mock-meta">2 stops, 2.4 km, about 41 minutes on foot</p>
-                  </div>
-                </article>
-
                 <article class="step" id="step-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-                  <h3>Buy it in store</h3>
-                  <p>See it in person before you pay, buy it at the till and bring it home the same day.</p>
+                  <h3>Pick a shop and earn coins</h3>
+                  <p>Choose whichever shop suits you, follow the route and buy it in store. Every time you shop local you collect coins.</p>
                   <div class="mock mock-finish">
-                    <span class="finish-flag" aria-hidden="true"></span>
-                    <span><b>Wireless headphones, €19.99</b><small>Bought in person at Market Lane Goods</small></span>
+                    <span class="coin coin-big" aria-hidden="true"></span>
+                    <span><b>+10 coins</b><small>Wireless headphones, €19.99 at Market Lane Goods</small></span>
                   </div>
                 </article>
               </div>
@@ -132,10 +132,47 @@
                 <button class="play" id="play" type="button" aria-pressed="false">
                   <span class="play-icon" aria-hidden="true"></span><span id="play-label">Pause</span>
                 </button>
-                <span class="sample-note">Plays on its own. Tap a step to jump to it. Example shops and prices.</span>
+                <span class="sample-note">Plays on its own. Tap a step to jump to it.</span>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- FEATURES: what the site does, plainly -->
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <h2 id="features-title">What The Local Lap actually does</h2>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon tint-red"><img data-sprite="pin" alt="" /></span>
+              <div>
+                <h3>Starts from where you are</h3>
+                <p>It uses your location, or your Eircode if you'd rather not share it, so every result is a shop you can actually get to.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon tint-blue"><img data-sprite="search" alt="" /></span>
+              <div>
+                <h3>Searches for the actual product</h3>
+                <p>Look up the specific thing you want instead of scrolling through each shop's website hoping they have it.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon tint-green"><img data-sprite="shop" alt="" /></span>
+              <div>
+                <h3>Puts every shop and price on one map</h3>
+                <p>Shops that sell it are pinned with their price, so you can weigh up a cheaper shop against a closer one.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon tint-yellow"><img data-sprite="coin" alt="" /></span>
+              <div>
+                <h3>Turns it into a bit of a game</h3>
+                <p>You collect coins when you buy from a local shop. It's a small reward for skipping the delivery van, and it makes the hunt more fun.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -248,8 +285,12 @@
             <p>No, and that's on purpose. The site helps you find the shop, then you see the thing in person and pay there.</p>
           </details>
           <details>
-            <summary>How does location work?</summary>
-            <p>You choose the area to search. The demo is set to Dublin City and never asks for your device's location.</p>
+            <summary>Do I have to share my location?</summary>
+            <p>No. The site can use your location if you allow it, or you can type in an Eircode and it searches the shops around that instead.</p>
+          </details>
+          <details>
+            <summary>What are the coins for?</summary>
+            <p>Coins are the game part of The Local Lap. You collect them when you choose a local shop and buy from it, and they show up in the corner as you go.</p>
           </details>
           <details>
             <summary>What counts as the best deal?</summary>

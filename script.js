@@ -159,7 +159,40 @@ const BAG = makeSprite([
   'KDDDDDDDDDDK',
   'KKKKKKKKKKKK',
 ]);
-const SPRITES = { van: VAN_TOP, kart: KART_TOP, headphones: HEADPHONES, trainer: TRAINER, bag: BAG };
+const PIN = makeSprite([
+  '..KKKKK..',
+  '.KRRRRRK.',
+  'KRRWWWRRK',
+  'KRRWWWRRK',
+  'KRRWWWRRK',
+  '.KRRRRRK.',
+  '.KRRRRRK.',
+  '..KRRRK..',
+  '...KRK...',
+  '....K....',
+]);
+const SEARCH = makeSprite([
+  '..KKKK...',
+  '.KAAAAK..',
+  'KAWAAAAK.',
+  'KAAAAAAK.',
+  'KAAAAAAK.',
+  '.KAAAAK..',
+  '..KKKKKK.',
+  '......KKK',
+  '.......KK',
+]);
+const SHOP = makeSprite([
+  'RWRWRWRWR',
+  'RWRWRWRWR',
+  'KKKKKKKKK',
+  'KHHHHHHHK',
+  'KHAAHKKHK',
+  'KHAAHKYHK',
+  'KHHHHKHHK',
+  'KKKKKKKKK',
+]);
+const SPRITES = { van: VAN_TOP, kart: KART_TOP, headphones: HEADPHONES, trainer: TRAINER, bag: BAG, pin: PIN, search: SEARCH, shop: SHOP, coin: COIN_ON };
 document.querySelectorAll('img[data-sprite]').forEach((img) => {
   img.src = SPRITES[img.dataset.sprite].toDataURL();
 });
@@ -311,219 +344,247 @@ if (reduceMotion) {
 }
 
 /* ==========================================================
-   The lap: a pixel track that drives itself
+   How it works: an example search on a pixel map of Dublin
    ========================================================== */
-const TRACK_D = 'M300 72 C430 72 528 104 528 214 C528 312 424 318 404 380 C384 446 476 468 462 520 C448 566 384 540 300 540 C196 540 88 548 78 462 C70 382 172 372 172 300 C172 232 72 230 82 160 C92 92 192 72 300 72 Z';
 const N = 192;
-const S = N / 600;
-const CP = [0.09, 0.34, 0.59, 0.84];
-const LAP_MS = 22000;
+const STEP_MS = 5500;
+const STEPS = 4;
+const ROADS_H = [30, 62, 130, 162];
+const ROADS_V = [28, 70, 118, 160];
+const RIVER = [90, 104];
+const SHOPS = [
+  { name: 'Market Lane Goods', price: '€19.99', x: 88, y: 121, best: true },
+  { name: 'Northside Supply Co.', price: '€24.50', x: 134, y: 53 },
+  { name: 'Corner Shop', price: '€32.00', x: 46, y: 53 },
+];
+const YOU = { x: 31, y: 150 };
+const ROUTE = [[31, 150], [31, 133], [92, 133]];
 
-const trackCanvas = document.querySelector('#track');
-trackCanvas.width = N;
-trackCanvas.height = N;
-const tg = trackCanvas.getContext('2d');
-tg.imageSmoothingEnabled = false;
+const mapCanvas = document.querySelector('#map');
+mapCanvas.width = N;
+mapCanvas.height = N;
+const mg = mapCanvas.getContext('2d');
+mg.imageSmoothingEnabled = false;
 
-// Sample the path once (an SVG path element does the measuring).
-const measureSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-measureSvg.setAttribute('width', '0');
-measureSvg.setAttribute('height', '0');
-measureSvg.setAttribute('aria-hidden', 'true');
-measureSvg.style.position = 'absolute';
-const measurePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-measurePath.setAttribute('d', TRACK_D);
-measureSvg.append(measurePath);
-document.body.append(measureSvg);
-const trackLen = measurePath.getTotalLength();
-const SAMPLES = 720;
-const pts = Array.from({ length: SAMPLES + 1 }, (_, i) => {
-  const a = measurePath.getPointAtLength((i / SAMPLES) * trackLen);
-  const b = measurePath.getPointAtLength(Math.min(trackLen, ((i + 1) / SAMPLES) * trackLen));
-  const c = i === SAMPLES ? measurePath.getPointAtLength(0.5) : b;
-  return { x: a.x * S, y: a.y * S, angle: Math.atan2(c.y - a.y, c.x - a.x) };
-});
-measureSvg.remove();
-
-const trackBase = (() => {
+const mapBase = (() => {
   const c = document.createElement('canvas');
   c.width = N;
   c.height = N;
   const g = c.getContext('2d');
-  const path = new Path2D(TRACK_D);
-
-  g.fillStyle = '#3fb95a';
-  g.fillRect(0, 0, N, N);
-  g.save();
-  g.scale(S, S);
-  g.lineJoin = 'round';
-  g.lineWidth = 68; g.strokeStyle = '#ffffff'; g.stroke(path);
-  g.setLineDash([14, 14]); g.strokeStyle = '#ff3b30'; g.stroke(path);
-  g.setLineDash([]); g.lineWidth = 54; g.strokeStyle = '#555862'; g.stroke(path);
-  g.setLineDash([12, 16]); g.lineWidth = 4; g.strokeStyle = '#9a9da6'; g.stroke(path);
-  g.restore();
-
-  // Snap every pixel to the palette so edges stay crisp.
-  const palette = [[63, 185, 90], [255, 255, 255], [255, 59, 48], [85, 88, 98], [154, 157, 166]];
-  const img = g.getImageData(0, 0, N, N);
-  const d = img.data;
-  for (let i = 0; i < d.length; i += 4) {
-    let best = 0;
-    let bestDist = Infinity;
-    palette.forEach((p, k) => {
-      const dist = (d[i] - p[0]) ** 2 + (d[i + 1] - p[1]) ** 2 + (d[i + 2] - p[2]) ** 2;
-      if (dist < bestDist) { bestDist = dist; best = k; }
-    });
-    let col = palette[best];
-    if (best === 0) {
-      const px = (i / 4) % N;
-      const py = Math.floor(i / 4 / N);
-      col = ((px >> 3) + (py >> 3)) & 1 ? [63, 185, 90] : [55, 172, 82];
-    }
-    d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
-  }
-  g.putImageData(img, 0, 0);
-
-  // Trees, kept off the tarmac.
-  let seed = 7;
+  let seed = 11;
   const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const placed = [];
-  g.save();
-  g.scale(S, S);
-  g.lineWidth = 110;
-  for (let tries = 0; tries < 400 && placed.length < 26; tries++) {
-    const x = Math.round(4 + rand() * (N - 9));
-    const y = Math.round(4 + rand() * (N - 9));
-    if (g.isPointInStroke(path, x + 2, y + 2)) continue;
-    if (placed.some((p) => Math.abs(p.x - x) < 9 && Math.abs(p.y - y) < 9)) continue;
-    placed.push({ x, y });
-  }
-  g.restore();
-  placed.forEach((p) => g.drawImage(TREE, p.x, p.y));
 
-  // Start / finish line.
-  const sx = Math.round(pts[0].x) - 1;
-  const sy = Math.round(pts[0].y);
-  for (let y = sy - 8; y < sy + 8; y += 2) {
-    for (let col = 0; col < 2; col++) {
-      g.fillStyle = ((y - sy + 8) / 2 + col) % 2 ? '#1d1d1f' : '#ffffff';
-      g.fillRect(sx + col * 2, y, 2, 2);
+  g.fillStyle = '#eef3e4';
+  g.fillRect(0, 0, N, N);
+
+  // City blocks with little buildings, plus two parks.
+  const xs = [0, ...ROADS_V.map((x) => [x, x + 6]).flat(), N];
+  const ys = [0, ...ROADS_H.map((y) => [y, y + 6]).flat(), N];
+  const roofs = ['#f6d6a8', '#f2b8a2', '#cfe3f7', '#e8d4f0', '#f9e7b5', '#d9e8c4'];
+  for (let i = 0; i < xs.length; i += 2) {
+    for (let k = 0; k < ys.length; k += 2) {
+      const x0 = xs[i] + 2;
+      const x1 = xs[i + 1] - 2;
+      const y0 = ys[k] + 2;
+      const y1 = ys[k + 1] - 2;
+      if (x1 - x0 < 4 || y1 - y0 < 4) continue;
+      const isPark = (i === 6 && k === 6) || (i === 0 && k === 2);
+      if (isPark) {
+        g.fillStyle = '#9fd99a';
+        g.fillRect(x0, y0, x1 - x0, y1 - y0);
+        for (let t = 0; t < 6; t++) {
+          g.drawImage(TREE, Math.round(x0 + 1 + rand() * (x1 - x0 - 6)), Math.round(y0 + 1 + rand() * (y1 - y0 - 6)));
+        }
+        continue;
+      }
+      for (let bx = x0; bx < x1 - 3; ) {
+        const w = Math.min(x1 - bx, 6 + Math.floor(rand() * 7));
+        for (let by = y0; by < y1 - 3; ) {
+          const h = Math.min(y1 - by, 5 + Math.floor(rand() * 6));
+          g.fillStyle = roofs[Math.floor(rand() * roofs.length)];
+          g.fillRect(bx, by, w - 1, h - 1);
+          g.fillStyle = 'rgba(0,0,0,.08)';
+          g.fillRect(bx, by + h - 2, w - 1, 1);
+          by += h;
+        }
+        bx += w;
+      }
     }
   }
+
+  // The Liffey.
+  for (let x = 0; x < N; x++) {
+    const wob = Math.round(Math.sin(x * 0.06) * 2);
+    g.fillStyle = '#6cc3ef';
+    g.fillRect(x, RIVER[0] + wob, 1, RIVER[1] - RIVER[0]);
+    if ((x + wob) % 7 === 0) { g.fillStyle = '#a8dcf7'; g.fillRect(x, RIVER[0] + wob + 4, 3, 1); }
+  }
+
+  // Roads.
+  g.fillStyle = '#c4c7cf';
+  ROADS_H.forEach((y) => g.fillRect(0, y, N, 6));
+  ROADS_V.forEach((x) => g.fillRect(x, 0, 6, N));
+  ROADS_V.forEach((x) => {
+    g.fillStyle = '#8f939c';
+    g.fillRect(x - 1, RIVER[0] - 2, 1, RIVER[1] - RIVER[0] + 4);
+    g.fillRect(x + 6, RIVER[0] - 2, 1, RIVER[1] - RIVER[0] + 4);
+  });
+  g.fillStyle = '#ffffff';
+  ROADS_H.forEach((y) => { for (let x = 0; x < N; x += 6) g.fillRect(x, y + 3, 3, 1); });
+  ROADS_V.forEach((x) => { for (let y = 0; y < N; y += 6) g.fillRect(x + 3, y, 1, 3); });
+
+  SHOPS.forEach((s) => g.drawImage(SHOP, s.x, s.y));
   return c;
 })();
 
-const lap = { p: 0, n: 1, playing: !reduceMotion, inView: false, last: 0, step: -1 };
+// Price pins are real text on top of the pixel map.
+const pinLayer = document.querySelector('#pins');
+const pinEls = SHOPS.map((s) => {
+  const el = document.createElement('span');
+  el.className = 'pin' + (s.best ? ' is-best' : '');
+  el.style.left = ((s.x + 4.5) / N) * 100 + '%';
+  el.style.top = (s.y / N) * 100 + '%';
+  const price = document.createElement('b');
+  price.textContent = s.price;
+  el.append(price);
+  if (s.best) {
+    const tag = document.createElement('small');
+    tag.className = 'pixel';
+    tag.textContent = 'Cheapest';
+    el.append(tag);
+  }
+  pinLayer.append(el);
+  return el;
+});
+
+const routeLen = ROUTE.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - ROUTE[i][0], p[1] - ROUTE[i][1]), 0);
+function routePoint(dist) {
+  let left = dist;
+  for (let i = 1; i < ROUTE.length; i++) {
+    const [ax, ay] = ROUTE[i - 1];
+    const [bx, by] = ROUTE[i];
+    const seg = Math.hypot(bx - ax, by - ay);
+    if (left <= seg) {
+      const t = left / seg;
+      return { x: ax + (bx - ax) * t, y: ay + (by - ay) * t, angle: Math.atan2(by - ay, bx - ax) };
+    }
+    left -= seg;
+  }
+  const [lx, ly] = ROUTE[ROUTE.length - 1];
+  return { x: lx, y: ly, angle: 0 };
+}
+
+const demo = { p: 0, playing: !reduceMotion, inView: false, last: 0, step: -1, coins: 120 };
 const tabs = [...document.querySelectorAll('.tab')];
 const panels = [...document.querySelectorAll('.step')];
 const stepBar = document.querySelector('#step-progress');
+const hudCoins = document.querySelector('#hud-coins');
+const coinPop = document.querySelector('#coin-pop');
 const playBtn = document.querySelector('#play');
 const playLabel = document.querySelector('#play-label');
 
-function stepFor(p) {
-  let s = 0;
-  CP.forEach((f, i) => { if (p >= f) s = i; });
-  return s;
-}
+function renderMap() {
+  const step = Math.min(STEPS - 1, Math.floor(demo.p * STEPS));
+  const t = demo.p * STEPS - step;
+  mg.drawImage(mapBase, 0, 0);
 
-function renderTrack() {
-  tg.drawImage(trackBase, 0, 0);
-
-  const upto = Math.floor(lap.p * SAMPLES);
-  tg.fillStyle = '#ffcc00';
-  let lx = -1;
-  let ly = -1;
-  for (let i = 0; i <= upto; i++) {
-    const x = Math.round(pts[i].x) - 1;
-    const y = Math.round(pts[i].y) - 1;
-    if (x === lx && y === ly) continue;
-    tg.fillRect(x, y, 2, 2);
-    lx = x; ly = y;
+  // Route to the chosen shop.
+  let drive = 0;
+  if (step === 3) {
+    drive = Math.min(1, t / 0.6);
+    mg.fillStyle = '#ffcc00';
+    for (let d = 0; d <= routeLen; d += 3) {
+      const pt = routePoint(d);
+      mg.fillRect(Math.round(pt.x) - 1, Math.round(pt.y) - 1, 2, 2);
+    }
   }
 
-  CP.forEach((f) => {
-    const pt = pts[Math.round(f * SAMPLES)];
-    tg.drawImage(lap.p >= f ? COIN_ON : COIN_OFF, Math.round(pt.x) - 3, Math.round(pt.y) - 3);
-  });
-
-  const k = pts[Math.min(SAMPLES, Math.round(lap.p * SAMPLES))];
-  const snap = Math.PI / 8;
-  tg.save();
-  tg.translate(Math.round(k.x), Math.round(k.y));
-  tg.rotate(Math.round(k.angle / snap) * snap);
-  tg.drawImage(KART_TOP, -6, -5);
-  tg.restore();
-}
-
-function updateLapUI() {
-  const step = stepFor(lap.p);
-  const start = step === 0 ? 0 : CP[step];
-  const end = step === CP.length - 1 ? 1 : CP[step + 1];
-  stepBar.style.transform = `scaleX(${clamp((lap.p - start) / (end - start), 0, 1)})`;
-
-  if (step === lap.step) return;
-  lap.step = step;
-  tabs.forEach((t, i) => {
-    const on = i === step;
-    t.classList.toggle('is-on', on);
-    t.classList.toggle('is-done', i < step);
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-  });
-  panels.forEach((el, i) => { el.hidden = i !== step; });
-}
-
-function lapLoop(now) {
-  const dt = lap.last ? now - lap.last : 0;
-  lap.last = now;
-  if (lap.playing) {
-    lap.p += dt / LAP_MS;
-    if (lap.p >= 1) { lap.p -= 1; lap.n += 1; }
+  // You (the kart), with a blinking locator ring while we find you.
+  const k = routePoint(drive * routeLen);
+  const heading = step === 3 ? k.angle : -Math.PI / 2;
+  if (step === 0 && Math.floor(t * 8) % 2 === 0) {
+    mg.fillStyle = '#0a84ff';
+    const r = 9;
+    mg.fillRect(Math.round(k.x) - r, Math.round(k.y) - r, r * 2, 2);
+    mg.fillRect(Math.round(k.x) - r, Math.round(k.y) + r - 2, r * 2, 2);
+    mg.fillRect(Math.round(k.x) - r, Math.round(k.y) - r, 2, r * 2);
+    mg.fillRect(Math.round(k.x) + r - 2, Math.round(k.y) - r, 2, r * 2);
   }
-  renderTrack();
-  updateLapUI();
-  if (lap.inView && lap.playing) requestAnimationFrame(lapLoop);
-  else lap.last = 0;
+  mg.save();
+  mg.translate(Math.round(k.x), Math.round(k.y));
+  mg.rotate(heading);
+  mg.drawImage(KART_TOP, -6, -5);
+  mg.restore();
+
+  // Pins and coins follow the step.
+  pinEls.forEach((el, i) => {
+    el.classList.toggle('is-shown', step >= 1);
+    el.classList.toggle('is-priced', step >= 2);
+    el.classList.toggle('is-chosen', step === 3 && SHOPS[i].best);
+    el.classList.toggle('is-faded', step === 3 && !SHOPS[i].best);
+  });
+  const arrived = step === 3 && drive >= 1;
+  hudCoins.textContent = arrived ? demo.coins + 10 : demo.coins;
+  coinPop.classList.toggle('is-on', arrived);
+
+  stepBar.style.transform = `scaleX(${t.toFixed(3)})`;
+  if (step !== demo.step) {
+    demo.step = step;
+    tabs.forEach((tab, i) => {
+      const on = i === step;
+      tab.classList.toggle('is-on', on);
+      tab.classList.toggle('is-done', i < step);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((el, i) => { el.hidden = i !== step; });
+  }
 }
 
-function kickLap() {
-  lap.last = 0;
-  requestAnimationFrame(lapLoop);
+function demoLoop(now) {
+  const dt = demo.last ? now - demo.last : 0;
+  demo.last = now;
+  if (demo.playing) {
+    demo.p += dt / (STEP_MS * STEPS);
+    if (demo.p >= 1) demo.p -= 1;
+  }
+  renderMap();
+  if (demo.inView && demo.playing) requestAnimationFrame(demoLoop);
+  else demo.last = 0;
 }
+function kickDemo() { demo.last = 0; requestAnimationFrame(demoLoop); }
 
 function jumpTo(step) {
-  lap.p = step === 0 ? 0 : CP[step] + 0.001;
-  if (!lap.playing || !lap.inView) { renderTrack(); updateLapUI(); }
+  demo.p = step / STEPS + 0.0001;
+  if (!demo.playing || !demo.inView) renderMap();
 }
-
 tabs.forEach((tab, i) => {
   tab.addEventListener('click', () => jumpTo(i));
   tab.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    const next = (i + (e.key === 'ArrowRight' ? 1 : STEPS - 1)) % STEPS;
     jumpTo(next);
     tabs[next].focus();
   });
 });
 
 function setPlaying(on) {
-  lap.playing = on;
+  demo.playing = on;
   playBtn.setAttribute('aria-pressed', String(!on));
   playLabel.textContent = on ? 'Pause' : 'Play';
-  if (on && lap.inView) kickLap();
+  if (on && demo.inView) kickDemo();
 }
-playBtn.addEventListener('click', () => setPlaying(!lap.playing));
-setPlaying(lap.playing);
+playBtn.addEventListener('click', () => setPlaying(!demo.playing));
+setPlaying(demo.playing);
 
 new IntersectionObserver((entries) => {
-  const was = lap.inView;
-  lap.inView = entries[0].isIntersecting;
-  if (lap.inView && !was && lap.playing) kickLap();
+  const was = demo.inView;
+  demo.inView = entries[0].isIntersecting;
+  if (demo.inView && !was && demo.playing) kickDemo();
 }, { threshold: 0.25 }).observe(document.querySelector('.screen'));
 
-renderTrack();
-updateLapUI();
+renderMap();
 
 /* ==========================================================
    Results backdrop: pixel hills
