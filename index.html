@@ -3,137 +3,343 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#12382d" />
-    <meta name="description" content="Find the best local deal, then race to get it." />
-    <title>Black Friday — The Local Shopping Race</title>
+    <meta name="theme-color" content="#f7f5ed" />
+    <meta name="description" content="Find a local deal, map the route, and take the shopping lap." />
+    <title>Black Friday Game — The Local Lap</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="The Local Lap home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>THE LOCAL LAP</span>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="The Local Lap, back to top">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>THE LOCAL LAP</span><small>DUBLIN CIRCUIT</small>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#search">FIND A DEAL</a>
         <a href="#how-it-works">HOW IT WORKS</a>
-        <a href="#race-card">THE RACE</a>
-        <a class="nav-enter" href="website/">ENTER WEBSITE <span aria-hidden="true">→</span></a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-pill" href="website/">ENTER WEBSITE <span aria-hidden="true">↗</span></a>
       </nav>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
         <span></span><span></span>
       </button>
+      <div class="topbar-progress" id="topbar-progress" aria-hidden="true"></div>
     </header>
 
+    <div class="scroll-hud" id="scroll-hud" aria-live="polite" aria-label="Shopping lap progress">
+      <span class="hud-label">YOUR LAP</span>
+      <span class="hud-count"><b id="hud-current">01</b><i>/ 08</i></span>
+      <span class="hud-track"><i id="hud-progress"></i></span>
+      <span class="hud-name" id="hud-name">START GRID</span>
+      <span class="hud-flag" aria-hidden="true">▦</span>
+    </div>
+
     <main id="top">
-      <section class="hero section-wrap">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> LOCAL DEALS. FULL THROTTLE.</p>
-          <h1>STOP SCROLLING.<br /><em>START SHOPPING.</em></h1>
-          <p class="hero-lede">Your next great deal is closer than you think. Find it nearby, compare the prices, and make a day of the chase.</p>
-          <div class="hero-actions">
-            <a class="button button-red" href="#hunt">START YOUR RACE <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#how-it-works">HOW IT WORKS <span aria-hidden="true">↓</span></a>
+      <section class="hero" data-lap="0" data-lap-label="START GRID">
+        <div class="hero-inner page-width">
+          <div class="hero-copy">
+            <div class="season-pill"><span class="season-dot"></span> BLACK FRIDAY, BUT MAKE IT LOCAL</div>
+            <h1>YOUR CITY<br />IS THE <span>TRACK.</span></h1>
+            <p class="hero-deck">The best deal might be one turn away. Find what you want in nearby shops, compare the pit stops, then race out and pick it up.</p>
+            <div class="hero-buttons">
+              <a class="pill-button pill-red" href="#search">FIND MY PIT STOP <span aria-hidden="true">↗</span></a>
+              <a class="pill-button pill-outline" href="#how-it-works">TAKE THE TOUR <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-facts">
+              <span class="fact-pill"><i aria-hidden="true">⌖</i> DUBLIN CITY DEMO</span>
+              <span class="fact-pill"><i aria-hidden="true">◎</i> LOCAL SHOPS</span>
+              <span class="fact-pill"><i aria-hidden="true">▦</i> 4 SIMPLE STEPS</span>
+            </div>
           </div>
-          <div class="hero-note"><span class="tiny-checker" aria-hidden="true"></span> REAL STREETS. LOCAL SHOPS. YOUR NEXT WIN.</div>
-        </div>
 
-        <div class="map-art" aria-label="Illustrated shopping race map with nearby shops and sample prices" role="img">
-          <div class="map-topline"><span>RACE MAP <b>01</b></span><span class="map-live"><i></i> DUBLIN CITY</span></div>
-          <svg class="map-svg" viewBox="0 0 680 500" aria-hidden="true">
-            <path class="street street-thin" d="M31 88 C138 97 113 163 233 159 S333 85 454 108 S536 161 659 144" />
-            <path class="street street-thin" d="M6 333 C97 312 145 365 222 345 S317 280 404 304 S551 379 673 342" />
-            <path class="street street-thin" d="M118 18 C109 117 166 196 145 272 S118 409 153 490" />
-            <path class="street street-thin" d="M468 5 C440 94 500 171 479 240 S451 364 496 494" />
-            <path class="street street-thin" d="M28 232 C115 217 207 238 274 220 S395 184 483 206 S568 262 663 247" />
-            <path class="street street-thin" d="M270 8 C254 91 295 153 274 225 S245 358 278 489" />
-            <path class="street street-thin" d="M574 18 C544 99 594 155 573 234 S546 388 588 485" />
-            <path class="race-shadow" d="M72 404 C135 410 146 364 198 365 C269 366 262 446 337 442 C408 438 395 356 465 354 C535 352 521 272 589 274 C633 275 637 229 615 194" />
-            <path class="race-line" d="M72 404 C135 410 146 364 198 365 C269 366 262 446 337 442 C408 438 395 356 465 354 C535 352 521 272 589 274 C633 275 637 229 615 194" />
-          </svg>
-          <div class="map-block block-a"></div><div class="map-block block-b"></div>
-          <div class="map-block block-c"></div><div class="map-block block-d"></div>
-          <div class="map-tag tag-case"><span class="tag-icon">▣</span><span><b>PHONE CASE</b><small>PIT STOP 01</small></span></div>
-          <div class="map-tag tag-audio"><span class="tag-icon">♫</span><span><b>HEADPHONES</b><small>PIT STOP 02</small></span></div>
-          <div class="price-chip price-one"><span>BEST LAP</span><b>€19.99</b></div>
-          <div class="price-chip price-two"><span>JUST AHEAD</span><b>€24.50</b></div>
-          <div class="price-chip price-three"><span>WORTH THE DETOUR</span><b>€32.00</b></div>
-          <div class="kart" aria-hidden="true"><span>🏎️</span></div>
-          <div class="start-pin"><span>START</span><b>GO!</b></div>
-          <div class="finish-flag" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="map-caption"><span class="caption-line"></span> YOUR CITY IS THE TRACK</div>
-          <div class="map-stamp">FIND<br />YOUR<br /><em>WIN.</em></div>
+          <div class="circuit-card" aria-label="Illustrated demo shopping route around Dublin shops" role="img">
+            <div class="circuit-head">
+              <span class="circuit-title"><i class="mini-checker" aria-hidden="true"></i> DUBLIN CITY CIRCUIT</span>
+              <span class="demo-pill"><i></i> DEMO LAP</span>
+            </div>
+            <svg class="circuit-map" viewBox="0 0 720 480" aria-hidden="true">
+              <rect width="720" height="480" fill="#9ddbed"/>
+              <path d="M0 165 132 134 169 194 98 250 0 250Z" fill="#f6d96d"/>
+              <path d="m505 0 215 0 0 183-113 25-44-76-74 18Z" fill="#78c995"/>
+              <path d="m530 314 190-39v205H500l-22-84Z" fill="#79c993"/>
+              <path d="M0 349 143 324l60 76-33 80H0Z" fill="#f5d66b"/>
+              <path d="M93 56h111v39H93zm285-16h120v46H378zM240 125h95v32h-95zm315 147h95v34h-95zM255 364h110v36H255zM18 276h100v31H18z" fill="#f7f5ed" stroke="#dde3d6" stroke-width="3"/>
+              <path d="M87 292c40-74 133-126 224-112 71 11 91 66 160 57 83-11 114-104 181-83 74 23 51 120-8 167-61 49-133 18-180 54-53 41-26 98-91 95-72-3-83-89-156-86-67 3-102 42-151 11-34-21-44-65-19-103Z" fill="none" stroke="#313a38" stroke-width="69" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M87 292c40-74 133-126 224-112 71 11 91 66 160 57 83-11 114-104 181-83 74 23 51 120-8 167-61 49-133 18-180 54-53 41-26 98-91 95-72-3-83-89-156-86-67 3-102 42-151 11-34-21-44-65-19-103Z" fill="none" stroke="#f7f5ed" stroke-width="3" stroke-dasharray="12 14" stroke-linecap="round"/>
+              <path d="M90 292c40-74 130-125 221-111 64 10 95 65 160 56 83-11 114-104 181-83 74 23 51 120-8 167-61 49-133 18-180 54-53 41-26 98-91 95-72-3-83-89-156-86-67 3-102 42-151 11-34-21-44-65-19-103Z" fill="none" stroke="#f04e42" stroke-width="5" stroke-dasharray="2 18" stroke-linecap="round"/>
+              <g class="map-shop" transform="translate(210 165)"><circle r="21" fill="#f7f5ed" stroke="#313a38" stroke-width="3"/><path d="M-10 4h20v9h-20zm2-12h16v12h-16zm-4 0 4-7h16l4 7" fill="#f04e42"/><circle cy="-3" r="2" fill="#ffd447"/></g>
+              <g class="map-shop" transform="translate(487 236)"><circle r="21" fill="#f7f5ed" stroke="#313a38" stroke-width="3"/><path d="M-10 4h20v9h-20zm2-12h16v12h-16zm-4 0 4-7h16l4 7" fill="#53aa72"/><circle cy="-3" r="2" fill="#ffd447"/></g>
+              <g class="map-shop" transform="translate(370 375)"><circle r="21" fill="#f7f5ed" stroke="#313a38" stroke-width="3"/><path d="M-10 4h20v9h-20zm2-12h16v12h-16zm-4 0 4-7h16l4 7" fill="#55bada"/><circle cy="-3" r="2" fill="#ffd447"/></g>
+              <g transform="translate(102 287)"><circle r="20" fill="#ffd447" stroke="#313a38" stroke-width="3"/><path d="M-8-8h16v16H-8z" fill="#f04e42"/><path d="M-4-8v16m8-16v16M-8 0H8" stroke="#f7f5ed" stroke-width="2"/></g>
+              <g transform="translate(649 168)"><path d="M0 0v53" stroke="#313a38" stroke-width="4"/><path d="M3 2h34L28 14l9 11H3Z" fill="#f04e42" stroke="#313a38" stroke-width="3"/><path d="M6 5h9v8H6zm17 0h9v8h-9zM15 13h8v9h-8z" fill="#f7f5ed"/></g>
+              <g transform="translate(343 83)"><rect x="-17" y="-17" width="34" height="34" rx="6" fill="#ffd447" stroke="#313a38" stroke-width="3"/><path d="M-9-9h18v3H-9zm-2 0q1-4 6-4h8q6 0 6 5v2h-4v-2q0-2-3-2h-6q-3 0-3 2v2h-4z" fill="#fff4c5"/><text x="0" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#313a38">?</text></g>
+              <g class="coin coin-one" transform="translate(341 113)"><circle r="12" fill="#ffd447" stroke="#313a38" stroke-width="2"/><path d="M2-7 0 0h4l-6 8 2-6h-4z" fill="#b57b00"/></g>
+              <g class="coin coin-two" transform="translate(579 330)"><circle r="12" fill="#ffd447" stroke="#313a38" stroke-width="2"/><path d="M2-7 0 0h4l-6 8 2-6h-4z" fill="#b57b00"/></g>
+            </svg>
+            <div class="map-chip chip-market"><b>01</b><span>MARKET LANE<small>€19.99 · DEMO</small></span></div>
+            <div class="map-chip chip-goods"><b>02</b><span>NORTHSIDE CO.<small>1.6 KM · DEMO</small></span></div>
+            <div class="lap-card">
+              <span class="lap-card-label">SAMPLE ROUTE</span>
+              <strong>3 STOPS <i>·</i> 2.4 KM</strong>
+              <span class="lap-card-note">Illustrative shops & prices</span>
+            </div>
+            <div class="kart" aria-hidden="true">
+              <svg viewBox="0 0 120 76">
+                <ellipse cx="57" cy="65" rx="45" ry="6" fill="#27302d" opacity=".2"/>
+                <path d="M23 42 33 23q3-6 10-6h26q8 0 13 6l13 18 11 4-2 12H17l-3-9z" fill="#f04e42" stroke="#303a37" stroke-width="4" stroke-linejoin="round"/>
+                <path d="m40 21 7-11h18l12 12H40z" fill="#74cbe3" stroke="#303a37" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M47 12h16v9H41z" fill="#f7f5ed" opacity=".8"/>
+                <circle cx="31" cy="57" r="11" fill="#303a37"/><circle cx="31" cy="57" r="4" fill="#d8d8cb"/>
+                <circle cx="84" cy="57" r="11" fill="#303a37"/><circle cx="84" cy="57" r="4" fill="#d8d8cb"/>
+                <path d="M99 43h9v7h-9" fill="#ffd447" stroke="#303a37" stroke-width="3"/>
+                <circle cx="17" cy="44" r="4" fill="#ffd447"/>
+                <path d="M55 7q6-9 14-1l-4 8H52z" fill="#53aa72" stroke="#303a37" stroke-width="3"/>
+              </svg>
+              <span>YOU</span>
+            </div>
+            <span class="map-footnote"><i></i> THE CITY IS YOUR CIRCUIT</span>
+          </div>
+          <div class="hero-side-note"><span class="side-note-star">✦</span><span>LOCAL STORES<br />ARE THE POWER-UPS.</span></div>
         </div>
-        <div class="hero-bottom"><span>01 / 03</span><span class="hero-bottom-track"><i></i></span><span>READY, SET, SHOP</span></div>
+        <div class="hero-bottom page-width"><span>SCROLL TO START YOUR LAP</span><span class="scroll-mouse"><i></i></span><span>↓</span></div>
       </section>
 
-      <section class="hunt-section" id="hunt">
-        <div class="section-wrap hunt-inner">
-          <div class="section-heading">
-            <p class="eyebrow eyebrow-dark">YOUR NEXT PIT STOP STARTS HERE</p>
-            <h2>WHAT ARE WE <em>HUNTING</em> FOR?</h2>
+      <section class="search-section page-width" id="search" data-lap="1" data-lap-label="PICK YOUR ITEM">
+        <div class="section-kicker"><span class="kicker-number">01</span><span>STARTING GRID</span><i></i><span>WHAT ARE WE LOOKING FOR?</span></div>
+        <div class="search-layout">
+          <div class="search-intro">
+            <h2>Pick your<br /><em>item.</em></h2>
+            <p>Start with the thing you actually need. Search by product name, then set the area you’re happy to travel around.</p>
+            <div class="inline-note"><span class="note-icon">?</span><span><b>New to the circuit?</b><br />Try one of the quick picks or type your own.</span></div>
           </div>
-          <form class="search-form" id="search-form">
-            <label class="sr-only" for="product-search">Search for a product</label>
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="product-search" name="product" type="search" placeholder="Try ‘I need a phone case’" autocomplete="off" />
-            <button class="location-button" type="button" aria-label="Location set to near me"><span aria-hidden="true">⌖</span> NEAR ME</button>
-            <button class="button button-green search-submit" type="submit">FIND DEALS <span aria-hidden="true">→</span></button>
-          </form>
-          <div class="suggestion-row"><span>QUICK PICKS</span><button type="button" data-query="Headphones">Headphones</button><button type="button" data-query="Phone cases">Phone cases</button><button type="button" data-query="Trainers">Trainers</button><button type="button" data-query="Cameras">Cameras</button><button type="button" data-query="Skincare">Skincare</button></div>
-          <div class="results-panel" id="results-panel" aria-live="polite" hidden>
-            <div class="results-heading"><div><p class="eyebrow eyebrow-dark">DEMO RACE RESULTS</p><h3>Deals near you for <span id="result-query">your search</span></h3></div><span class="demo-label">ILLUSTRATIVE PRICES · NOT LIVE STOCK</span></div>
-            <div class="store-results" id="store-results"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="how-section section-wrap" id="how-it-works">
-        <div class="section-heading how-heading">
-          <p class="eyebrow">THREE STEPS TO YOUR NEXT WIN</p>
-          <h2>FROM WANT IT<br />TO <em>GOT IT.</em></h2>
-        </div>
-        <div class="steps-line" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="steps-grid">
-          <article class="step-card"><div class="step-number">01</div><div class="step-icon icon-search" aria-hidden="true">⌕</div><h3>PICK YOUR ITEM</h3><p>Tell us what you’re looking for. The hunt starts with one little search.</p><span class="step-meta">CHOOSE YOUR CHALLENGE</span></article>
-          <article class="step-card"><div class="step-number">02</div><div class="step-icon icon-pin" aria-hidden="true">⌖</div><h3>FIND YOUR PIT STOPS</h3><p>See nearby shops, sample prices, and how far each stop is from you.</p><span class="step-meta">MAP YOUR ROUTE</span></article>
-          <article class="step-card"><div class="step-number">03</div><div class="step-icon icon-flag" aria-hidden="true">⚑</div><h3>RACE TO THE DEAL</h3><p>Pick your best value, head out, and give a local shop your business.</p><span class="step-meta">TAKE THE CHECKERED FLAG</span></article>
-        </div>
-      </section>
-
-      <section class="race-section" id="race-card">
-        <div class="section-wrap race-inner">
-          <div class="race-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> DEAL HUNTING, WITH A FINISH LINE</p>
-            <h2>THREE STOPS.<br /><em>ONE BIG WIN.</em></h2>
-            <p>Every great deal has a route. Compare local prices, spot the best-price checkpoint, and see what you could save before you set off.</p>
-            <a href="#hunt" class="text-link text-link-light">PLAN YOUR ROUTE <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="score-card">
-            <div class="score-top"><span>DEAL HUNTER CHALLENGE</span><span class="score-badge">LEVEL 01</span></div>
-            <div class="score-title">THE CITY<br /><em>SPRINT</em><span class="score-flag">⚑</span></div>
-            <div class="score-route"><span class="route-dot"></span><span class="route-dash"></span><span class="route-dot"></span><span class="route-dash"></span><span class="route-dot finish-dot">▦</span></div>
-            <div class="score-stats"><div><b>3</b><span>LOCAL SHOPS</span></div><div><b>2.4<span>km</span></b><span>ROUTE DISTANCE</span></div><div><b>€18</b><span>DEMO SAVING</span></div></div>
-            <div class="score-foot"><span>YOUR BEST PRICE IS WAITING</span><span class="checker-strip" aria-hidden="true"></span></div>
-            <p class="score-disclaimer">Illustrative demo route and savings. Prices and availability are not verified.</p>
+          <div class="search-workspace">
+            <form class="search-form" id="search-form">
+              <span class="search-glass" aria-hidden="true">⌕</span>
+              <label class="sr-only" for="product-search">What do you want to find?</label>
+              <input id="product-search" name="product" type="search" placeholder="e.g. wireless headphones" autocomplete="off" />
+              <button class="location-pill" type="button" aria-label="Demo search area: Dublin City"><span aria-hidden="true">⌖</span> DUBLIN CITY <i>⌄</i></button>
+              <button class="search-submit" type="submit">SEARCH <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="quick-picks">
+              <span class="micro-label">QUICK PICKS</span>
+              <button type="button" data-query="Headphones">HEADPHONES</button>
+              <button type="button" data-query="Phone case">PHONE CASE</button>
+              <button type="button" data-query="Trainers">TRAINERS</button>
+              <button type="button" data-query="Camera">CAMERA</button>
+              <button type="button" data-query="Skincare">SKINCARE</button>
+            </div>
+            <div class="search-explainer">
+              <span class="search-step-dot">1</span>
+              <p>We’d use your search and chosen area to look for matching products at nearby physical shops. This preview uses sample data, so nothing here represents live stock.</p>
+              <span class="demo-stamp">CONCEPT PREVIEW</span>
+            </div>
+            <div class="results-panel" id="results-panel" aria-live="polite" hidden>
+              <div class="results-topline"><span class="micro-label">PIT STOP BOARD</span><span class="demo-stamp">SAMPLE RESULTS · NOT LIVE</span></div>
+              <h3>Nearby for <em id="result-query">your search</em></h3>
+              <div class="store-results" id="store-results"></div>
+              <p class="result-footnote">Shop names, prices, distances and availability shown here are illustrative demo data.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="final-cta section-wrap" id="enter">
-        <div class="cta-checker" aria-hidden="true"></div>
-        <p class="eyebrow eyebrow-dark">YOUR CITY. YOUR NEXT WIN.</p>
-        <h2>THE BEST DEAL IS<br /><em>OUT THERE.</em> GO GET IT.</h2>
-        <p>Skip the delivery wait. Support local stores. Find the deal.</p>
-        <a class="button button-red button-enter" href="website/">ENTER WEBSITE <span aria-hidden="true">→</span></a>
-        <div class="cta-tire tire-left" aria-hidden="true"></div><div class="cta-tire tire-right" aria-hidden="true"></div>
+      <section class="how-intro" id="how-it-works">
+        <div class="page-width how-intro-inner">
+          <div>
+            <div class="section-kicker"><span class="kicker-number">02</span><span>THE RACE PLAN</span><i></i><span>FOUR CHECKPOINTS</span></div>
+            <h2>From “need it”<br />to <em>got it.</em></h2>
+          </div>
+          <p>Here’s the whole lap: search once, see the nearby options, choose the deal that suits your trip, and visit the shop. The scroll guide follows along as each checkpoint comes into view.</p>
+        </div>
+      </section>
+
+      <section class="story-section page-width">
+        <aside class="lap-rail" aria-label="How the shopping lap works">
+          <div class="rail-sticky">
+            <span class="micro-label">YOUR ROUTE</span>
+            <div class="rail-track" aria-hidden="true"><i id="rail-progress"></i></div>
+            <a class="rail-stop is-current" href="#step-stops" data-target-lap="2"><b>01</b><span>Find shops</span><i>→</i></a>
+            <a class="rail-stop" href="#step-compare" data-target-lap="3"><b>02</b><span>Compare deals</span><i>→</i></a>
+            <a class="rail-stop" href="#step-route" data-target-lap="4"><b>03</b><span>Pick a route</span><i>→</i></a>
+            <a class="rail-stop" href="#step-visit" data-target-lap="5"><b>04</b><span>Make the stop</span><i>→</i></a>
+            <div class="rail-tip"><span aria-hidden="true">✦</span> No delivery wait.<br />Just a good local find.</div>
+          </div>
+        </aside>
+
+        <div class="story-list">
+          <article class="chapter reveal" id="step-stops" data-lap="2" data-lap-label="FIND PIT STOPS">
+            <div class="chapter-copy">
+              <span class="chapter-index">CHECKPOINT 01 <i>✦</i></span>
+              <h3>See the shops<br />around you.</h3>
+              <p>Matching stores show up as pit stops, with an address, distance, and the product match beside them. Instead of opening a dozen tabs, you get one local board to start from.</p>
+              <ul class="chapter-points">
+                <li><span>✓</span> Browse nearby independent and high-street shops</li>
+                <li><span>✓</span> See where each stop sits on the route</li>
+                <li><span>✓</span> Check shop details before you head out</li>
+              </ul>
+              <span class="chapter-foot">THE MAP IS A GUIDE, NOT A LIVE INVENTORY FEED.</span>
+            </div>
+            <div class="chapter-visual shop-board">
+              <div class="visual-toolbar"><span class="traffic-lights"><i></i><i></i><i></i></span><span>NEARBY PIT STOPS</span><span class="toolbar-pill">DUBLIN <b>⌄</b></span></div>
+              <div class="mini-map">
+                <svg viewBox="0 0 500 230" aria-hidden="true">
+                  <rect width="500" height="230" fill="#ccebf1"/>
+                  <path d="M0 50 500 160M0 164 500 45M120 0v230M366 0v230" stroke="#f7f5ed" stroke-width="25"/>
+                  <path d="M0 50 500 160M0 164 500 45M120 0v230M366 0v230" stroke="#b4d6d4" stroke-width="2"/>
+                  <path d="M33 166c42-65 91-69 135-49s56 12 104-37 112-39 176-24" fill="none" stroke="#f04e42" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+                  <g transform="translate(166 117)"><circle r="15" fill="#ffd447" stroke="#303a37" stroke-width="3"/><path d="M-5-6h10v12H-5z" fill="#f04e42"/></g>
+                  <g transform="translate(269 80)"><circle r="13" fill="#fffdf6" stroke="#303a37" stroke-width="3"/><path d="M-6 1h12v7H-6zm1-9h10v9H-5zm-2 0 3-4h10l3 4" fill="#53aa72"/></g>
+                  <g transform="translate(388 56)"><circle r="13" fill="#fffdf6" stroke="#303a37" stroke-width="3"/><path d="M-6 1h12v7H-6zm1-9h10v9H-5zm-2 0 3-4h10l3 4" fill="#55bada"/></g>
+                </svg>
+                <span class="map-label map-label-one">CITY CENTRE</span>
+                <span class="map-label map-label-two">RIVER LANE</span>
+                <span class="map-legend"><i></i> YOUR SEARCH <b>···</b> ROUTE IDEA</span>
+              </div>
+              <div class="board-list">
+                <div class="board-row"><span class="board-rank">01</span><span class="board-shop-icon red-shop">⌂</span><span class="board-store"><b>Market Lane Goods</b><small>Independent · 0.8 km</small></span><span class="board-price">€19.99</span></div>
+                <div class="board-row"><span class="board-rank">02</span><span class="board-shop-icon green-shop">⌂</span><span class="board-store"><b>Northside Supply Co.</b><small>Local favourite · 1.6 km</small></span><span class="board-price">€24.50</span></div>
+                <div class="board-row"><span class="board-rank">03</span><span class="board-shop-icon blue-shop">⌂</span><span class="board-store"><b>Corner Shop</b><small>Neighbourhood · 2.4 km</small></span><span class="board-price">€32.00</span></div>
+              </div>
+              <div class="visual-foot"><span>ILLUSTRATIVE SHOPS & PRICES</span><span class="pill-legend"><i></i> SAMPLE ONLY</span></div>
+            </div>
+          </article>
+
+          <article class="chapter chapter-reverse reveal" id="step-compare" data-lap="3" data-lap-label="COMPARE DEALS">
+            <div class="chapter-copy">
+              <span class="chapter-index">CHECKPOINT 02 <i>✦</i></span>
+              <h3>Compare the<br />whole trip.</h3>
+              <p>The lowest shelf price isn’t always the best stop. Put price and distance side by side, then choose the shop that makes sense for your day.</p>
+              <ul class="chapter-points">
+                <li><span>✓</span> Compare the item price at each shop</li>
+                <li><span>✓</span> Weigh the saving against travel distance</li>
+                <li><span>✓</span> Pick the deal that works for you</li>
+              </ul>
+              <span class="chapter-foot">YOU CHOOSE THE TRADE-OFF: CHEAPEST, CLOSEST, OR BOTH.</span>
+            </div>
+            <div class="chapter-visual compare-board">
+              <div class="visual-toolbar"><span class="compare-title">CHOOSE YOUR LINE</span><span class="toolbar-pill">PRICE + DISTANCE</span></div>
+              <div class="compare-summary"><span class="summary-token">PHONE CASE</span><span class="summary-token">DUBLIN CITY</span><span class="summary-sort">SORT: BEST VALUE <b>⌄</b></span></div>
+              <div class="deal-option selected">
+                <span class="deal-emblem">01</span><span class="deal-info"><b>Market Lane Goods</b><small>0.8 km · 12 min walk</small></span><span class="deal-value"><b>€19.99</b><small>LOWEST DEMO PRICE</small></span><span class="deal-check">✓</span>
+              </div>
+              <div class="deal-option">
+                <span class="deal-emblem deal-green">02</span><span class="deal-info"><b>Northside Supply Co.</b><small>1.6 km · 20 min walk</small></span><span class="deal-value"><b>€24.50</b><small>€4.51 MORE</small></span><span class="deal-chevron">→</span>
+              </div>
+              <div class="deal-option">
+                <span class="deal-emblem deal-blue">03</span><span class="deal-info"><b>Corner Shop</b><small>2.4 km · 29 min walk</small></span><span class="deal-value"><b>€32.00</b><small>FURTHEST STOP</small></span><span class="deal-chevron">→</span>
+              </div>
+              <div class="value-note"><span>✦</span><p><b>Best lap:</b> the first stop is closest and lowest priced in this illustrative example.</p></div>
+              <div class="visual-foot"><span>TRAVEL TIMES ARE EXAMPLE DATA</span><span class="pill-legend"><i></i> NOT A QUOTE</span></div>
+            </div>
+          </article>
+
+          <article class="chapter reveal" id="step-route" data-lap="4" data-lap-label="PICK YOUR ROUTE">
+            <div class="chapter-copy">
+              <span class="chapter-index">CHECKPOINT 03 <i>✦</i></span>
+              <h3>Build a lap<br />that fits your day.</h3>
+              <p>Choose one shop or string a few stops together. A route preview helps you picture the trip before you leave home.</p>
+              <ul class="chapter-points">
+                <li><span>✓</span> Start from your selected area</li>
+                <li><span>✓</span> See the stops in order</li>
+                <li><span>✓</span> Open directions when the route is ready</li>
+              </ul>
+              <span class="chapter-foot">ROUTE PLANNING IS A PREVIEW HERE; MAP DIRECTIONS ARE NOT CONNECTED YET.</span>
+            </div>
+            <div class="chapter-visual route-board">
+              <div class="visual-toolbar"><span class="compare-title">TODAY'S ROUTE</span><span class="route-length-pill">2 STOPS <b>·</b> 2.4 KM</span></div>
+              <div class="route-map">
+                <svg viewBox="0 0 540 290" aria-hidden="true">
+                  <rect width="540" height="290" fill="#a9dfeb"/>
+                  <path d="M0 22h180v46H0zm293 0h247v37H293zM0 212h143v78H0zm367-52h173v55H367z" fill="#7bc891"/>
+                  <path d="M54 72h107v50H54zm198-48h84v58h-84zM184 177h111v44H184zm173 41h74v45h-74z" fill="#f6d56a"/>
+                  <path d="M67 247c48-10 47-72 102-77 45-4 57 37 98 32 49-6 42-78 89-103 38-20 79 4 115-18" fill="none" stroke="#303a37" stroke-width="42" stroke-linecap="round"/>
+                  <path d="M67 247c48-10 47-72 102-77 45-4 57 37 98 32 49-6 42-78 89-103 38-20 79 4 115-18" fill="none" stroke="#fffdf6" stroke-width="2" stroke-dasharray="8 12" stroke-linecap="round"/>
+                  <path d="M67 247c48-10 47-72 102-77 45-4 57 37 98 32 49-6 42-78 89-103 38-20 79 4 115-18" fill="none" stroke="#f04e42" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+                  <g transform="translate(67 247)"><circle r="17" fill="#ffd447" stroke="#303a37" stroke-width="3"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#303a37">S</text></g>
+                  <g transform="translate(268 202)"><circle r="18" fill="#f04e42" stroke="#303a37" stroke-width="3"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#fffdf6">1</text></g>
+                  <g transform="translate(471 83)"><circle r="18" fill="#53aa72" stroke="#303a37" stroke-width="3"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#fffdf6">2</text></g>
+                </svg>
+                <div class="map-stop map-stop-one"><b>01</b><span>Market Lane</span></div>
+                <div class="map-stop map-stop-two"><b>02</b><span>Corner Shop</span></div>
+                <div class="you-are-here">START</div>
+              </div>
+              <div class="route-bottom"><div><span class="route-bullet red-bullet"></span><span><b>Market Lane Goods</b><small>0.8 km · first stop</small></span></div><span class="route-time">12 MIN</span></div>
+              <div class="route-bottom"><div><span class="route-bullet green-bullet"></span><span><b>Corner Shop</b><small>2.4 km · second stop</small></span></div><span class="route-time">29 MIN</span></div>
+              <div class="route-disclaimer">Example route only · directions not connected in this preview</div>
+            </div>
+          </article>
+
+          <article class="chapter chapter-reverse reveal" id="step-visit" data-lap="5" data-lap-label="MAKE THE STOP">
+            <div class="chapter-copy">
+              <span class="chapter-index">CHECKPOINT 04 <i>✦</i></span>
+              <h3>Go local.<br />Get your thing.</h3>
+              <p>Head to the shop, check the item and price with the staff, and buy in person. The platform is designed to help you find the store; checkout stays at the till.</p>
+              <ul class="chapter-points">
+                <li><span>✓</span> Support a shop in your neighbourhood</li>
+                <li><span>✓</span> Skip the delivery wait</li>
+                <li><span>✓</span> Confirm current stock before making the trip</li>
+              </ul>
+              <span class="chapter-foot">NO RESERVATIONS OR ONLINE CHECKOUT IN THIS PREVIEW.</span>
+            </div>
+            <div class="chapter-visual finish-board">
+              <div class="finish-sky"><div class="sun"></div><div class="finish-hill hill-one"></div><div class="finish-hill hill-two"></div><div class="finish-road"></div><div class="finish-line"></div><div class="finish-kart" aria-hidden="true"><svg viewBox="0 0 120 76"><ellipse cx="57" cy="65" rx="45" ry="6" fill="#27302d" opacity=".2"/><path d="M23 42 33 23q3-6 10-6h26q8 0 13 6l13 18 11 4-2 12H17l-3-9z" fill="#f04e42" stroke="#303a37" stroke-width="4" stroke-linejoin="round"/><path d="m40 21 7-11h18l12 12H40z" fill="#74cbe3" stroke="#303a37" stroke-width="4" stroke-linejoin="round"/><path d="M47 12h16v9H41z" fill="#f7f5ed" opacity=".8"/><circle cx="31" cy="57" r="11" fill="#303a37"/><circle cx="31" cy="57" r="4" fill="#d8d8cb"/><circle cx="84" cy="57" r="11" fill="#303a37"/><circle cx="84" cy="57" r="4" fill="#d8d8cb"/><path d="M99 43h9v7h-9" fill="#ffd447" stroke="#303a37" stroke-width="3"/><circle cx="17" cy="44" r="4" fill="#ffd447"/><path d="M55 7q6-9 14-1l-4 8H52z" fill="#53aa72" stroke="#303a37" stroke-width="3"/></svg></div></div>
+              <div class="finish-message"><span class="finish-checker" aria-hidden="true"></span><div><span class="micro-label">LAP COMPLETE</span><h4>THE WIN IS<br /><em>SHOPPING LOCAL.</em></h4></div></div>
+              <div class="finish-tags"><span>NO DELIVERY WAIT</span><span>REAL-WORLD STORES</span><span>YOUR NEXT FIND</span></div>
+              <div class="visual-foot"><span>THE SHOPPING TRIP ENDS AT THE SHOP</span><span class="pill-legend"><i></i> IN PERSON</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="game-section" data-lap="6" data-lap-label="BONUS ROUND">
+        <div class="page-width game-inner">
+          <div class="game-copy">
+            <div class="section-kicker section-kicker-light"><span class="kicker-number">03</span><span>THE BONUS ROUND</span><i></i><span>MAKE THE HUNT FUN</span></div>
+            <h2>Every good deal<br />deserves a <em>victory lap.</em></h2>
+            <p>The race theme makes a practical task feel like a little adventure: shops become pit stops, the route becomes your lap, and finding a worthwhile local deal is the finish line.</p>
+            <p class="game-small">Coins, checkpoints and scoreboards are part of the concept. There are no points, live leaderboards, or rewards running in this preview.</p>
+          </div>
+          <div class="scoreboard">
+            <div class="score-head"><span>LOCAL LAP SCORECARD</span><span class="score-demo">DEMO</span></div>
+            <div class="score-title">CITY SPRINT <span>✦</span></div>
+            <div class="score-lane"><span>START</span><i></i><b>01</b><i></i><b>02</b><i></i><span class="finish-square">▦</span></div>
+            <div class="score-data"><div><b>03</b><small>PIT STOPS</small></div><div><b>2.4<small>KM</small></b><small>SAMPLE ROUTE</small></div><div><b>€18</b><small>ILLUSTRATIVE SAVING</small></div></div>
+            <div class="score-caption"><span>ONE SEARCH. A WHOLE LOCAL LAP.</span><span class="small-checker"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section page-width" id="faq">
+        <div class="faq-heading">
+          <div class="section-kicker"><span class="kicker-number">04</span><span>BEFORE YOU START</span><i></i><span>QUICK PIT CREW BRIEFING</span></div>
+          <h2>Good questions.<br /><em>Straight answers.</em></h2>
+          <p>We want the route to feel exciting and the information to be clear. Here’s what this preview can and can’t do today.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary><span class="faq-index">01</span><b>Are these prices and stock levels real?</b><i>+</i></summary><p>No. The shops, prices, distances, stock status and route totals on this page are illustrative examples. They aren’t connected to store systems, so check directly with a shop before travelling.</p></details>
+          <details class="faq-item"><summary><span class="faq-index">02</span><b>Can I buy something through the website?</b><i>+</i></summary><p>Not in this preview. The intended flow helps you discover a local store; you confirm the product and complete any purchase in person at the shop.</p></details>
+          <details class="faq-item"><summary><span class="faq-index">03</span><b>How would location work?</b><i>+</i></summary><p>You choose the area you want to search. The location pill in this demo is set to Dublin City and does not access your device location.</p></details>
+          <details class="faq-item"><summary><span class="faq-index">04</span><b>What does “best deal” mean?</b><i>+</i></summary><p>It depends on your trip. The design compares product price and distance, so you can decide whether the lowest price, shortest walk, or a convenient route matters most.</p></details>
+        </div>
+      </section>
+
+      <section class="final-cta" data-lap="7" data-lap-label="FINISH LINE">
+        <div class="final-inner page-width">
+          <div class="final-orbit" aria-hidden="true"><span>✦</span><span>●</span><span>✦</span></div>
+          <span class="finish-pill"><i></i> READY ON THE GRID?</span>
+          <h2>FIND YOUR DEAL.<br /><em>TAKE THE LAP.</em></h2>
+          <p>Your next great local find is waiting around the corner.</p>
+          <a class="pill-button pill-red final-button" href="website/">ENTER WEBSITE <span aria-hidden="true">↗</span></a>
+          <div class="final-note"><span class="checker-band" aria-hidden="true"></span> THE LOCAL LAP · DUBLIN CITY CONCEPT PREVIEW</div>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>THE LOCAL LAP</span></a>
-      <span>MADE FOR THE LOVE OF THE LOCAL FIND.</span>
-      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+      <a class="brand footer-brand" href="#top"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>THE LOCAL LAP</span></a>
+      <span class="footer-disclaimer">ILLUSTRATIVE DATA ONLY · NO LIVE STORE INVENTORY</span>
+      <a href="#top" class="back-top">BACK TO START ↑</a>
     </footer>
   </body>
 </html>
