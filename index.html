@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12382d" />
+    <meta name="description" content="Find the best local deal, then race to get it." />
+    <title>Black Friday — The Local Shopping Race</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="The Local Lap home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>THE LOCAL LAP</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how-it-works">HOW IT WORKS</a>
+        <a href="#race-card">THE RACE</a>
+        <a class="nav-enter" href="website/">ENTER WEBSITE <span aria-hidden="true">→</span></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> LOCAL DEALS. FULL THROTTLE.</p>
+          <h1>STOP SCROLLING.<br /><em>START SHOPPING.</em></h1>
+          <p class="hero-lede">Your next great deal is closer than you think. Find it nearby, compare the prices, and make a day of the chase.</p>
+          <div class="hero-actions">
+            <a class="button button-red" href="#hunt">START YOUR RACE <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#how-it-works">HOW IT WORKS <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="tiny-checker" aria-hidden="true"></span> REAL STREETS. LOCAL SHOPS. YOUR NEXT WIN.</div>
+        </div>
+
+        <div class="map-art" aria-label="Illustrated shopping race map with nearby shops and sample prices" role="img">
+          <div class="map-topline"><span>RACE MAP <b>01</b></span><span class="map-live"><i></i> DUBLIN CITY</span></div>
+          <svg class="map-svg" viewBox="0 0 680 500" aria-hidden="true">
+            <path class="street street-thin" d="M31 88 C138 97 113 163 233 159 S333 85 454 108 S536 161 659 144" />
+            <path class="street street-thin" d="M6 333 C97 312 145 365 222 345 S317 280 404 304 S551 379 673 342" />
+            <path class="street street-thin" d="M118 18 C109 117 166 196 145 272 S118 409 153 490" />
+            <path class="street street-thin" d="M468 5 C440 94 500 171 479 240 S451 364 496 494" />
+            <path class="street street-thin" d="M28 232 C115 217 207 238 274 220 S395 184 483 206 S568 262 663 247" />
+            <path class="street street-thin" d="M270 8 C254 91 295 153 274 225 S245 358 278 489" />
+            <path class="street street-thin" d="M574 18 C544 99 594 155 573 234 S546 388 588 485" />
+            <path class="race-shadow" d="M72 404 C135 410 146 364 198 365 C269 366 262 446 337 442 C408 438 395 356 465 354 C535 352 521 272 589 274 C633 275 637 229 615 194" />
+            <path class="race-line" d="M72 404 C135 410 146 364 198 365 C269 366 262 446 337 442 C408 438 395 356 465 354 C535 352 521 272 589 274 C633 275 637 229 615 194" />
+          </svg>
+          <div class="map-block block-a"></div><div class="map-block block-b"></div>
+          <div class="map-block block-c"></div><div class="map-block block-d"></div>
+          <div class="map-tag tag-case"><span class="tag-icon">▣</span><span><b>PHONE CASE</b><small>PIT STOP 01</small></span></div>
+          <div class="map-tag tag-audio"><span class="tag-icon">♫</span><span><b>HEADPHONES</b><small>PIT STOP 02</small></span></div>
+          <div class="price-chip price-one"><span>BEST LAP</span><b>€19.99</b></div>
+          <div class="price-chip price-two"><span>JUST AHEAD</span><b>€24.50</b></div>
+          <div class="price-chip price-three"><span>WORTH THE DETOUR</span><b>€32.00</b></div>
+          <div class="kart" aria-hidden="true"><span>🏎️</span></div>
+          <div class="start-pin"><span>START</span><b>GO!</b></div>
+          <div class="finish-flag" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="map-caption"><span class="caption-line"></span> YOUR CITY IS THE TRACK</div>
+          <div class="map-stamp">FIND<br />YOUR<br /><em>WIN.</em></div>
+        </div>
+        <div class="hero-bottom"><span>01 / 03</span><span class="hero-bottom-track"><i></i></span><span>READY, SET, SHOP</span></div>
+      </section>
+
+      <section class="hunt-section" id="hunt">
+        <div class="section-wrap hunt-inner">
+          <div class="section-heading">
+            <p class="eyebrow eyebrow-dark">YOUR NEXT PIT STOP STARTS HERE</p>
+            <h2>WHAT ARE WE <em>HUNTING</em> FOR?</h2>
+          </div>
+          <form class="search-form" id="search-form">
+            <label class="sr-only" for="product-search">Search for a product</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="product-search" name="product" type="search" placeholder="Try ‘I need a phone case’" autocomplete="off" />
+            <button class="location-button" type="button" aria-label="Location set to near me"><span aria-hidden="true">⌖</span> NEAR ME</button>
+            <button class="button button-green search-submit" type="submit">FIND DEALS <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="suggestion-row"><span>QUICK PICKS</span><button type="button" data-query="Headphones">Headphones</button><button type="button" data-query="Phone cases">Phone cases</button><button type="button" data-query="Trainers">Trainers</button><button type="button" data-query="Cameras">Cameras</button><button type="button" data-query="Skincare">Skincare</button></div>
+          <div class="results-panel" id="results-panel" aria-live="polite" hidden>
+            <div class="results-heading"><div><p class="eyebrow eyebrow-dark">DEMO RACE RESULTS</p><h3>Deals near you for <span id="result-query">your search</span></h3></div><span class="demo-label">ILLUSTRATIVE PRICES · NOT LIVE STOCK</span></div>
+            <div class="store-results" id="store-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section section-wrap" id="how-it-works">
+        <div class="section-heading how-heading">
+          <p class="eyebrow">THREE STEPS TO YOUR NEXT WIN</p>
+          <h2>FROM WANT IT<br />TO <em>GOT IT.</em></h2>
+        </div>
+        <div class="steps-line" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-number">01</div><div class="step-icon icon-search" aria-hidden="true">⌕</div><h3>PICK YOUR ITEM</h3><p>Tell us what you’re looking for. The hunt starts with one little search.</p><span class="step-meta">CHOOSE YOUR CHALLENGE</span></article>
+          <article class="step-card"><div class="step-number">02</div><div class="step-icon icon-pin" aria-hidden="true">⌖</div><h3>FIND YOUR PIT STOPS</h3><p>See nearby shops, sample prices, and how far each stop is from you.</p><span class="step-meta">MAP YOUR ROUTE</span></article>
+          <article class="step-card"><div class="step-number">03</div><div class="step-icon icon-flag" aria-hidden="true">⚑</div><h3>RACE TO THE DEAL</h3><p>Pick your best value, head out, and give a local shop your business.</p><span class="step-meta">TAKE THE CHECKERED FLAG</span></article>
+        </div>
+      </section>
+
+      <section class="race-section" id="race-card">
+        <div class="section-wrap race-inner">
+          <div class="race-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> DEAL HUNTING, WITH A FINISH LINE</p>
+            <h2>THREE STOPS.<br /><em>ONE BIG WIN.</em></h2>
+            <p>Every great deal has a route. Compare local prices, spot the best-price checkpoint, and see what you could save before you set off.</p>
+            <a href="#hunt" class="text-link text-link-light">PLAN YOUR ROUTE <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="score-card">
+            <div class="score-top"><span>DEAL HUNTER CHALLENGE</span><span class="score-badge">LEVEL 01</span></div>
+            <div class="score-title">THE CITY<br /><em>SPRINT</em><span class="score-flag">⚑</span></div>
+            <div class="score-route"><span class="route-dot"></span><span class="route-dash"></span><span class="route-dot"></span><span class="route-dash"></span><span class="route-dot finish-dot">▦</span></div>
+            <div class="score-stats"><div><b>3</b><span>LOCAL SHOPS</span></div><div><b>2.4<span>km</span></b><span>ROUTE DISTANCE</span></div><div><b>€18</b><span>DEMO SAVING</span></div></div>
+            <div class="score-foot"><span>YOUR BEST PRICE IS WAITING</span><span class="checker-strip" aria-hidden="true"></span></div>
+            <p class="score-disclaimer">Illustrative demo route and savings. Prices and availability are not verified.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta section-wrap" id="enter">
+        <div class="cta-checker" aria-hidden="true"></div>
+        <p class="eyebrow eyebrow-dark">YOUR CITY. YOUR NEXT WIN.</p>
+        <h2>THE BEST DEAL IS<br /><em>OUT THERE.</em> GO GET IT.</h2>
+        <p>Skip the delivery wait. Support local stores. Find the deal.</p>
+        <a class="button button-red button-enter" href="website/">ENTER WEBSITE <span aria-hidden="true">→</span></a>
+        <div class="cta-tire tire-left" aria-hidden="true"></div><div class="cta-tire tire-right" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>THE LOCAL LAP</span></a>
+      <span>MADE FOR THE LOVE OF THE LOCAL FIND.</span>
+      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>
